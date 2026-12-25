@@ -7,7 +7,7 @@
  "id": "fews-net-ipc",
  "title": "FEWS NET acute food insecurity classifications",
  "description": "Mirror of the [FEWS NET](https://fews.net/) acute food insecurity classifications: IPC-compatible phases (1 Minimal to 5 Famine) for the current situation and the projections of each classification unit from January 2011, as year-partitioned GeoParquet with the unit boundaries, plus FEWS NET's regional current-situation maps from July 2009. Pulled monthly from the public [FEWS NET Data Warehouse API](https://help.fews.net/fde/v3/fews-net-api). Attribution to FEWS NET is required. Start with the [agent guide](AGENTS.md).",
- "updated": "2026-12-25T05:30:00Z",
+ "updated": "2026-12-25T05:31:48Z",
  "links": [
   {
    "rel": "root",
