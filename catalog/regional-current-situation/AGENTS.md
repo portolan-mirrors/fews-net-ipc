@@ -29,15 +29,16 @@ Use this collection for July 2009 to December 2010, which the FDW API behind the
 
 ## Coordinates and overlap
 
-`geometry` is OGC:CRS84 (longitude, latitude, degrees). Some shapefiles have no .prj; their coordinates were checked to be degrees and are read as WGS 84. Every period is in the one table, so polygons of different periods overlap: always filter on `period` (and on `idp`, which marks the point files of camps for displaced people) before you draw or compute areas.
+`geometry` is OGC:CRS84 (longitude, latitude, degrees). Some shapefiles have no .prj; their coordinates were checked to be degrees and are read as WGS 84. Every period is in the one table, so polygons of different periods overlap: always filter on `period` (and on `idp`, which marks the point files named `*_CS_IDP`) before you draw or compute areas.
 
 ## Recipes
 
-The classes of the first map, July 2009, with their area:
+The classes of the first map, July 2009, with their area. The map's polygons hold about 800,000 vertices, so the query reads about 10 MB and takes some seconds; the progress bar is off so that only the result prints:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 SET geometry_always_xy = true;
+SET enable_progress_bar = false;
 SELECT region, phase_name, count(*) AS polygons,
        round(sum(ST_Area_Spheroid(ST_MakeValid(geometry))) / 1e6) AS km2
 FROM read_parquet('https://data.source.coop/portolan-mirrors/fews-net-ipc/regional-current-situation/regional-current-situation.parquet')
@@ -58,4 +59,4 @@ ORDER BY region_code;
 
 ## Limits
 
-The archive's last period is October 2022 and its HTTP Last-Modified date is in June 2023 (both in [collection.json](collection.json)). FEWS NET's data page describes the archive as "historical current situation data"; it holds no projections.
+The archive is frozen: its last period and its HTTP Last-Modified date are in [collection.json](collection.json) (`extent` and `processing_notes`), and the monthly sync rebuilds this collection only if the archive's ETag, size or date changes. FEWS NET's data page describes the archive as "historical current situation data"; it holds no projections.

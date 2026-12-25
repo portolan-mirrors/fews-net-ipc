@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/fews-net-ipc/regional-current-situation/collection.json) · [Source repository](https://github.com/portolan-mirrors/fews-net-ipc) · [Report a problem](https://github.com/portolan-mirrors/fews-net-ipc/issues) · [Hosting repository](https://source.coop/portolan-mirrors/fews-net-ipc)
 
-FEWS NET's historical regional current-situation maps, from [ALL_HFIC.zip](https://shapefiles.fews.net/ALL_HFIC.zip) on the [acute food insecurity data page](https://fews.net/data/acute-food-insecurity): one map per region every three or four months from 2009-07 to 2022-10, as polygons of equal phase with no unit or country. It is the only FEWS NET source for July 2009 to December 2010, which the [unit-level collection](../acute-food-insecurity/README.md) lacks. Before March 2011 the phases are on FEWS NET's own Food Insecurity Severity Scale (FNFIS), not the IPC. Read the [agent guide](AGENTS.md) first.
+FEWS NET's historical regional current-situation maps, from [ALL_HFIC.zip](https://shapefiles.fews.net/ALL_HFIC.zip) on the [acute food insecurity data page](https://fews.net/data/acute-food-insecurity): 48 map periods from 2009-07 to 2022-10, as polygons of equal phase with no unit or country. The FDW API behind the [unit-level collection](../acute-food-insecurity/README.md) starts in January 2011, so this archive is the one here for July 2009 to December 2010. Before March 2011 the phases are on FEWS NET's own Food Insecurity Severity Scale (FNFIS), not the IPC. Read the [agent guide](AGENTS.md) first.
 
 ## What the data describes
 
@@ -16,14 +16,15 @@ Rows by region: East Africa (2,990); Southern Africa (1,275); West Africa (1,067
 
 ## Quick start
 
+The worst class each region's map showed in each period, reading no geometry (the polygons are large; the [agent guide](AGENTS.md) has an area recipe):
+
 ```sql
-INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SET geometry_always_xy = true;
-SELECT region, period, scale, phase_name, round(sum(ST_Area_Spheroid(ST_MakeValid(geometry))) / 1e6) AS km2
+INSTALL httpfs; LOAD httpfs;
+SELECT period, scale, region, max(phase) AS worst_phase, arg_max(phase_name, phase) AS worst_class
 FROM read_parquet('https://data.source.coop/portolan-mirrors/fews-net-ipc/regional-current-situation/regional-current-situation.parquet')
-WHERE period = DATE '2009-07-01' AND NOT idp AND phase IS NOT NULL
+WHERE NOT idp AND phase IS NOT NULL
 GROUP BY ALL
-ORDER BY region, phase_name;
+ORDER BY period, region;
 ```
 
 ## Columns
@@ -52,7 +53,7 @@ FNFIS classes take the colour of the IPC phase with the same number, as FEWSNET_
 
 ## License and attribution
 
-FEWS NET data and information use and attribution policy (attribution required; FEWS NET marks every record mirrored here with the Public data usage policy). The terms are those of the [FEWS NET data attribution page](https://fews.net/data-attribution); see the [unit-level collection](../acute-food-insecurity/README.md#license-and-attribution) for the quoted terms.
+FEWS NET data and information use and attribution policy (attribution required). The archive's shapefiles carry no data usage policy of their own. The terms are those of the [FEWS NET data attribution page](https://fews.net/data-attribution); see the [unit-level collection](../acute-food-insecurity/README.md#license-and-attribution) for the quoted terms.
 
 Attribution: Famine Early Warning Systems Network (FEWS NET), https://fews.net/.
 

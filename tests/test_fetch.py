@@ -77,4 +77,16 @@ with mock.patch("urllib.request.urlopen", missing), mock.patch("time.sleep"):
     except fdw.HTTPFailure as exc:
         check(exc.status == 404 and len(n404) == 1, "a 404 raises at once, with no retry")
 
+import fetch_fdw  # noqa: E402
+
+bare = {"type": "Feature", "properties": {"id": 5}, "geometry": None}
+check(fetch_fdw.feature_list(bare, 5) == [bare], "a bare Feature answer is kept")
+check(fetch_fdw.feature_list({"type": "FeatureCollection", "features": [bare]}, 5) == [bare],
+      "a FeatureCollection answer is unpacked")
+try:
+    fetch_fdw.feature_list({"detail": "x"}, 5)
+    check(False, "any other answer stops the run")
+except SystemExit:
+    check(True, "any other answer stops the run")
+
 sys.exit(1 if failures else 0)

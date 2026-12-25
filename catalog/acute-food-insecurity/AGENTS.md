@@ -75,12 +75,15 @@ A row sits in the partition of the year of `projection_start`. A medium-term pro
 
 Every recipe was run against the published files.
 
-Phase 3 (Crisis) or worse in the newest current-situation month, by country, counting units once:
+Phase 3 (Crisis) or worse in the newest current-situation month, by country, counting units once. The newest month can sit in the newest partition or the one before it (early in a year the newest file holds only projections), so the query reads the last two partitions that the item index lists:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SET VARIABLE recent = (
+  SELECT list('https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/' || id || '/' || id || '.parquet' ORDER BY id DESC)[1:2]
+  FROM read_parquet('https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/items.parquet'));
 WITH cs AS (
-  SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2026/2026.parquet')
+  SELECT * FROM read_parquet(getvariable('recent'))
   WHERE scenario = 'CS' AND classification_scale <> 'IPC Highest Household')
 SELECT country, count(DISTINCT geographic_unit) FILTER (WHERE phase >= 3) AS units_phase3_plus,
        count(DISTINCT geographic_unit) AS units

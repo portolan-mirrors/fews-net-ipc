@@ -184,24 +184,14 @@ def main(argv: list[str] | None = None) -> int:
         raise
 
 
-def run(work: Path, up: dict, do_fdw: bool, do_arch: bool, stamp: str, memory: str) -> int:
-    py = sys.executable
-    old = json.loads(REPORT.read_text())
-    if do_fdw:
-        shutil.rmtree(work / "raw", ignore_errors=True)
-        subprocess.run([py, str(ROOT / "tools" / "fetch_fdw.py"), "--work", str(work)], check=True)
-    if do_arch:
-        subprocess.run([py, str(ROOT / "tools" / "fetch_archive.py"), "--work", str(work)],
-                       check=True)
-    shutil.rmtree(work / "publish", ignore_errors=True)
-    build = [py, str(ROOT / "tools" / "build_data.py"), "--work", str(work), "--memory", memory]
-    if not do_fdw:
-        build.append("--skip-fdw")
-    if not do_arch:
-        build.append("--skip-regional")
-    subprocess.run(build, check=True)
-    new = json.loads(REPORT.read_text())
+def merge_reports(old: dict, new: dict, do_fdw: bool, do_arch: bool) -> tuple[list[str], bool, bool]:
+    """Compare a rebuild's report with the published one, in place.
 
+    Each partition, map tile set or regional file whose rows did not change
+    takes back its published file:size and file:checksum, so nothing is
+    uploaded for it. Returns the changed years and whether the latest tiles
+    and the regional collection changed.
+    """
     changed_years: list[str] = []
     latest_changed = regional_changed = False
     if do_fdw:
@@ -224,6 +214,28 @@ def run(work: Path, up: dict, do_fdw: bool, do_arch: bool, stamp: str, memory: s
         if not regional_changed:
             for k in ("parquet", "pmtiles"):
                 new[REGIONAL][k] = old[REGIONAL][k]
+    return changed_years, latest_changed, regional_changed
+
+
+def run(work: Path, up: dict, do_fdw: bool, do_arch: bool, stamp: str, memory: str) -> int:
+    py = sys.executable
+    old = json.loads(REPORT.read_text())
+    if do_fdw:
+        shutil.rmtree(work / "raw", ignore_errors=True)
+        subprocess.run([py, str(ROOT / "tools" / "fetch_fdw.py"), "--work", str(work)], check=True)
+    if do_arch:
+        subprocess.run([py, str(ROOT / "tools" / "fetch_archive.py"), "--work", str(work)],
+                       check=True)
+    shutil.rmtree(work / "publish", ignore_errors=True)
+    build = [py, str(ROOT / "tools" / "build_data.py"), "--work", str(work), "--memory", memory]
+    if not do_fdw:
+        build.append("--skip-fdw")
+    if not do_arch:
+        build.append("--skip-regional")
+    subprocess.run(build, check=True)
+    new = json.loads(REPORT.read_text())
+
+    changed_years, latest_changed, regional_changed = merge_reports(old, new, do_fdw, do_arch)
     REPORT.write_text(json.dumps(new, indent=1, default=str, sort_keys=True) + "\n")
 
     stage, data_stage = work / "stage-archive", work / "stage-data"

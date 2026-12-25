@@ -486,10 +486,10 @@ def regional_collection(rep: dict, up: dict) -> dict:
         "description": (
             f"FEWS NET's historical regional current-situation maps, from [ALL_HFIC.zip]"
             f"({fews.ARCHIVE_ZIP}) on the [acute food insecurity data page]({fews.DATA_PAGE}): "
-            f"one map per region every three or four months from {periods[0][:7]} to "
-            f"{periods[-1][:7]}, as polygons of equal phase with no unit or country. It is the "
-            f"only FEWS NET source for July 2009 to December 2010, which the "
-            f"[unit-level collection](../{COLL}/README.md) lacks. Before March 2011 the phases "
+            f"{len(periods)} map periods from {periods[0][:7]} to "
+            f"{periods[-1][:7]}, as polygons of equal phase with no unit or country. The FDW "
+            f"API behind the [unit-level collection](../{COLL}/README.md) starts in January "
+            f"2011, so this archive is the one here for July 2009 to December 2010. Before March 2011 the phases "
             f"are on FEWS NET's own Food Insecurity Severity Scale (FNFIS), not the IPC. Read "
             f"the [agent guide](AGENTS.md) first."),
         "license": "other",
@@ -605,7 +605,8 @@ WHERE scenario = 'CS'
   AND classification_scale <> 'IPC Highest Household'
   AND projection_start = (SELECT max(projection_start)
                           FROM read_parquet('{url}')
-                          WHERE scenario = 'CS')
+                          WHERE scenario = 'CS'
+                            AND classification_scale <> 'IPC Highest Household')
   AND phase >= 4
 ORDER BY country, geographic_unit_full_name;
 ```
@@ -649,7 +650,7 @@ The legend lists only the phases present in the newest analysis.
 
 ## License and attribution
 
-{fews.LICENSE_TITLE}. FEWS NET's [terms]({fews.ATTRIBUTION_PAGE}) say: "If using data provided through the fews.net website in any way, direct or manipulated, you must include attribution for the data you use in the manner indicated in the metadata included with the data or documentation", and anyone who passes the data on must "include the same acknowledgment requirement in any sub-licenses of the data". They also say: "You must not claim or imply that FEWS NET endorses your use of the data". On maps, "attribute the source data clearly and prominently on the visual itself or within the key/legend and include a link to fews.net". HDX lists the FEWS NET country datasets as CC BY with no version ([example]({fews.HDX_EXAMPLE})); this catalog follows FEWS NET's own terms, so `license` is `other`.
+{fews.LICENSE_TITLE}. {fews.FDW_PUBLIC_NOTE} FEWS NET's [terms]({fews.ATTRIBUTION_PAGE}) say: "If using data provided through the fews.net website in any way, direct or manipulated, you must include attribution for the data you use in the manner indicated in the metadata included with the data or documentation", and anyone who passes the data on must "include the same acknowledgment requirement in any sub-licenses of the data". They also say: "You must not claim or imply that FEWS NET endorses your use of the data". On maps, "attribute the source data clearly and prominently on the visual itself or within the key/legend and include a link to fews.net". HDX lists the FEWS NET country datasets as CC BY with no version ([example]({fews.HDX_EXAMPLE})); this catalog follows FEWS NET's own terms, so `license` is `other`.
 
 Attribution: {fews.ATTRIBUTION}.
 
@@ -681,14 +682,15 @@ Rows by region: {regions}. Periods: {len(rep['periods'])}, from {rep['periods'][
 
 ## Quick start
 
+The worst class each region's map showed in each period, reading no geometry (the polygons are large; the [agent guide](AGENTS.md) has an area recipe):
+
 ```sql
-INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SET geometry_always_xy = true;
-SELECT region, period, scale, phase_name, round(sum(ST_Area_Spheroid(ST_MakeValid(geometry))) / 1e6) AS km2
+INSTALL httpfs; LOAD httpfs;
+SELECT period, scale, region, max(phase) AS worst_phase, arg_max(phase_name, phase) AS worst_class
 FROM read_parquet('{fews.PUBLIC}/{REGIONAL}/{REGIONAL}.parquet')
-WHERE period = DATE '2009-07-01' AND NOT idp AND phase IS NOT NULL
+WHERE NOT idp AND phase IS NOT NULL
 GROUP BY ALL
-ORDER BY region, phase_name;
+ORDER BY period, region;
 ```
 
 ## Columns
@@ -716,7 +718,7 @@ FNFIS classes take the colour of the IPC phase with the same number, as FEWSNET_
 
 ## License and attribution
 
-{fews.LICENSE_TITLE}. The terms are those of the [FEWS NET data attribution page]({fews.ATTRIBUTION_PAGE}); see the [unit-level collection](../{COLL}/README.md#license-and-attribution) for the quoted terms.
+{fews.LICENSE_TITLE}. The archive's shapefiles carry no data usage policy of their own. The terms are those of the [FEWS NET data attribution page]({fews.ATTRIBUTION_PAGE}); see the [unit-level collection](../{COLL}/README.md#license-and-attribution) for the quoted terms.
 
 Attribution: {fews.ATTRIBUTION}.
 
@@ -732,7 +734,7 @@ def root_readme(rep: dict) -> str:
 
 {nav_markdown('catalog.json')}
 
-A Portolan mirror of the acute food insecurity classifications of the [Famine Early Warning Systems Network (FEWS NET)]({fews.FEWS_HOME}). FEWS NET classifies the current and projected severity of acute food insecurity in the countries it monitors on the IPC Acute Food Insecurity scale, from Phase 1 (Minimal) to Phase 5 (Famine). Humanitarian teams read the maps to target food assistance and to see crises coming. Here the classifications are one GeoParquet per year, joined to FEWS NET's unit boundaries, with map tiles of the newest analysis in the IPC colours, refreshed monthly.
+A Portolan mirror of the acute food insecurity classifications of the [Famine Early Warning Systems Network (FEWS NET)]({fews.FEWS_HOME}). FEWS NET classifies the current and projected severity of acute food insecurity in the countries it monitors on the IPC Acute Food Insecurity scale, from Phase 1 (Minimal) to Phase 5 (Famine). FEWS NET's projections are meant to help \"decision-makers anticipate, plan for, and respond to humanitarian crises\" ([How We Make Projections]({fews.PROJECTIONS_PAGE})). Here the classifications are one GeoParquet per year, joined to FEWS NET's unit boundaries, with map tiles of the newest analysis in the IPC colours, refreshed monthly.
 
 FEWS NET's analysis is IPC-compatible: "IPC-compatible analysis uses key IPC protocols, but it is not necessarily built on multi-partner technical consensus" ([FEWS NET]({fews.IPC_PAGE})). It is not the official IPC classification; the [collection agent guide]({COLL}/AGENTS.md#phase-versus-ipc-classification) explains the differences.
 

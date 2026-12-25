@@ -135,7 +135,8 @@ GEOJSON_TYPES = {"POINT": "Point", "LINESTRING": "LineString", "POLYGON": "Polyg
                  "MULTIPOLYGON": "MultiPolygon"}
 
 
-def write_geoparquet(con, select_sql: str, order_sql: str, dest: Path) -> None:
+def write_geoparquet(con, select_sql: str, order_sql: str, dest: Path,
+                     row_group_size: int = 65536) -> None:
     """COPY a query with a geometry column to GeoParquet 1.1 with a bbox covering."""
     con.execute(f"CREATE OR REPLACE TEMP VIEW _w AS {select_sql}")
     types = [GEOJSON_TYPES[r[0]] for r in con.execute(
@@ -149,7 +150,7 @@ def write_geoparquet(con, select_sql: str, order_sql: str, dest: Path) -> None:
         COPY (SELECT * EXCLUDE (geometry), ST_AsWKB(geometry) AS geometry, {BBOX_SQL} AS bbox
               FROM _w ORDER BY {order_sql})
         TO {lit(dest)} (FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 9,
-                        ROW_GROUP_SIZE 65536, GEOPARQUET_VERSION 'NONE',
+                        ROW_GROUP_SIZE {row_group_size}, GEOPARQUET_VERSION 'NONE',
                         KV_METADATA {{geo: {lit(geo_metadata(types, bbox))}}})""")
 
 
@@ -368,7 +369,8 @@ def build_fdw(con, work: Path, staging: Path, only_years: set[int] | None) -> di
         "scenario", "classification_scale", "status", "unit_type", "phase_name", "description",
         "is_allowing_for_assistance", "source_organization", "data_usage_policy",
         "preference_rating", "value")}
-    newest_cs = con.execute("SELECT max(projection_start) FROM phases WHERE scenario = 'CS'").fetchone()[0]
+    newest_cs = con.execute("SELECT max(projection_start) FROM phases WHERE scenario = 'CS' "
+                           "AND classification_scale <> 'IPC Highest Household'").fetchone()[0]
     newest_report = con.execute("SELECT max(reporting_date) FROM phases").fetchone()[0]
     ext = con.execute("""SELECT min(ST_XMin(geometry)), min(ST_YMin(geometry)),
                                 max(ST_XMax(geometry)), max(ST_YMax(geometry)) FROM phases""").fetchone()
@@ -438,7 +440,10 @@ def build_regional(con, work: Path, staging: Path) -> dict:
         check(-180 <= ext[0] <= ext[2] <= 180 and -90 <= ext[1] <= ext[3] <= 90,
               f"{n} has no .prj and coordinates outside degrees: {ext}")
     dest = staging / REGIONAL / f"{REGIONAL}.parquet"
-    write_geoparquet(con, "SELECT * FROM regional", "region_code, period, idp, cs, source_file", dest)
+    # Sorted by period in small row groups: the polygons are large (about 75 kB
+    # each), and a reader filtering one period then fetches only its groups.
+    write_geoparquet(con, "SELECT * FROM regional", "period, region_code, idp, cs, source_file", dest,
+                     row_group_size=128)
     gpio_check(dest)
     pm = staging / REGIONAL / f"{REGIONAL}.pmtiles"
     tiles(con, f"SELECT {tile_columns(REGIONAL_TILE_COLUMNS)}, geometry FROM regional",

@@ -52,7 +52,8 @@ WHERE scenario = 'CS'
   AND classification_scale <> 'IPC Highest Household'
   AND projection_start = (SELECT max(projection_start)
                           FROM read_parquet('https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2026/2026.parquet')
-                          WHERE scenario = 'CS')
+                          WHERE scenario = 'CS'
+                            AND classification_scale <> 'IPC Highest Household')
   AND phase >= 4
 ORDER BY country, geographic_unit_full_name;
 ```
@@ -76,13 +77,13 @@ Unit types (`unit_type`):
 | Code | Meaning |
 |---|---|
 | `fsc_admin_lhz` | Food security classification unit: an administrative area split by livelihood zone (FDW 'FSC Combined Admin/Livelihood Zone') |
-| `fsc_admin` | Food security classification unit drawn on administrative boundaries |
-| `fsc_lhz` | Food security classification unit drawn on livelihood zones |
-| `fsc_rm_admin` | Food security classification unit for a remotely monitored country, on administrative boundaries |
-| `fsc_urban` | Food security classification unit for an urban area |
-| `idp_camp` | Camp or settlement for internally displaced people (a point) |
-| `national_park` | National park or protected area classified on its own |
-| `admin0` | A whole country (the national highest-household classifications) |
+| `fsc_admin` | Food security classification unit on administrative boundaries (FDW 'FSC Admin Zone') |
+| `fsc_lhz` | Food security classification unit on livelihood zones (FDW 'FSC Livelihood Zone') |
+| `fsc_rm_admin` | Unit of a remotely monitored country, on administrative boundaries (FDW 'FSC Remote Monitoring Admin Zone') |
+| `fsc_urban` | Urban area classified on its own (FDW 'FSC Urban Area') |
+| `idp_camp` | Camp or settlement of displaced people, refugees included, as a point (FDW 'IDP camp', unit sets 'Settlements of Displaced Populations') |
+| `national_park` | National park or reserve classified on its own (FDW 'National Park/Reserve') |
+| `admin0` | A whole country (FDW 'Admin 0'); only the national highest-household classifications use it |
 
 ## Map styles
 
@@ -106,7 +107,7 @@ The legend lists only the phases present in the newest analysis.
 
 ## License and attribution
 
-FEWS NET data and information use and attribution policy (attribution required; FEWS NET marks every record mirrored here with the Public data usage policy). FEWS NET's [terms](https://fews.net/data-attribution) say: "If using data provided through the fews.net website in any way, direct or manipulated, you must include attribution for the data you use in the manner indicated in the metadata included with the data or documentation", and anyone who passes the data on must "include the same acknowledgment requirement in any sub-licenses of the data". They also say: "You must not claim or imply that FEWS NET endorses your use of the data". On maps, "attribute the source data clearly and prominently on the visual itself or within the key/legend and include a link to fews.net". HDX lists the FEWS NET country datasets as CC BY with no version ([example](https://data.humdata.org/dataset/sudan-acute-food-insecurity-classification)); this catalog follows FEWS NET's own terms, so `license` is `other`.
+FEWS NET data and information use and attribution policy (attribution required). Every FDW record mirrored here carries the Public data usage policy ("may be made available for analysis by anyone"). FEWS NET's [terms](https://fews.net/data-attribution) say: "If using data provided through the fews.net website in any way, direct or manipulated, you must include attribution for the data you use in the manner indicated in the metadata included with the data or documentation", and anyone who passes the data on must "include the same acknowledgment requirement in any sub-licenses of the data". They also say: "You must not claim or imply that FEWS NET endorses your use of the data". On maps, "attribute the source data clearly and prominently on the visual itself or within the key/legend and include a link to fews.net". HDX lists the FEWS NET country datasets as CC BY with no version ([example](https://data.humdata.org/dataset/sudan-acute-food-insecurity-classification)); this catalog follows FEWS NET's own terms, so `license` is `other`.
 
 Attribution: Famine Early Warning Systems Network (FEWS NET), https://fews.net/.
 

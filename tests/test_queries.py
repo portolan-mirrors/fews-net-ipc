@@ -8,9 +8,10 @@ catalog grader reads); it fails on an error or on any row.
 
 The queries read the published URLs. Set QUERY_DATA_DIR to a local build
 (for example ../fews-net-ipc-work/publish) to run them against local files
-before publishing: each published URL whose file exists in that directory is
-rewritten to it, and the others still read the bucket (a sync rebuilds only
-the partitions that changed).
+before publishing: each published file URL whose file exists in that
+directory is rewritten to it. Other URLs, and URL prefixes that a query
+completes itself, still read the bucket (a sync rebuilds only the partitions
+that changed).
 
 Marker before a fence, on its own line:
     <!-- query: no-rows -->   the query may return no rows
@@ -67,9 +68,10 @@ def localize(sql: str, local: str | None) -> str:
     def swap(m: re.Match) -> str:
         rel = m.group(0)[len(PUBLIC):]
         path = base / rel
-        if not path.exists():
-            return m.group(0)
-        return str(path) + ("/" if rel.endswith("/") else "")
+        # Only a file: a directory prefix (a query that builds its file list
+        # from items.parquet) keeps reading the bucket, since a sync stages
+        # only the partitions that changed.
+        return str(path) if path.is_file() else m.group(0)
 
     return URL.sub(swap, sql)
 

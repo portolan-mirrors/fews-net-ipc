@@ -1,13 +1,13 @@
 # Agent guide: FEWS NET acute food insecurity classifications
 
-The published root is <https://data.source.coop/portolan-mirrors/fews-net-ipc/catalog.json>. Every claim here is quoted from FEWS NET or measured with the query beside it. Row counts and extents live in each collection.json.
+The published root is <https://data.source.coop/portolan-mirrors/fews-net-ipc/catalog.json>. Every claim here is quoted from FEWS NET or measured with the query beside it. Row counts and time extents live in each collection.json.
 
 ## What this catalog holds
 
 | Collection | Grain | Period | Read first |
 |---|---|---|---|
-| `acute-food-insecurity` | one classification of one FEWS NET unit, period and scenario | January 2011 on, refreshed monthly | [agent guide](acute-food-insecurity/AGENTS.md) |
-| `regional-current-situation` | one class polygon of one regional current-situation map | July 2009 to October 2022, frozen | [agent guide](regional-current-situation/AGENTS.md) |
+| `acute-food-insecurity` | one classification of one FEWS NET unit, period and scenario | from January 2011, refreshed monthly | [agent guide](acute-food-insecurity/AGENTS.md) |
+| `regional-current-situation` | one class polygon of one regional current-situation map | from July 2009, frozen since FEWS NET last updated the archive | [agent guide](regional-current-situation/AGENTS.md) |
 
 The phases are IPC-compatible, not IPC classifications. Read [Phase versus IPC classification](acute-food-insecurity/AGENTS.md#phase-versus-ipc-classification) before you compare them with IPC results.
 

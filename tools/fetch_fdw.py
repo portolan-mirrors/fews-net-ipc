@@ -79,6 +79,15 @@ def fetch_features(cc: str, unit_type: str) -> dict:
     )
 
 
+def feature_list(doc: dict, gid: int) -> list[dict]:
+    """The features of a /feature/<id>.geojson answer: a collection or a bare Feature."""
+    if doc.get("type") == "Feature":
+        return [doc]
+    if doc.get("type") == "FeatureCollection":
+        return doc.get("features", [])
+    raise SystemExit(f"unit {gid}: /feature/ answered neither a Feature nor a FeatureCollection")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--work", type=Path, required=True)
@@ -128,9 +137,12 @@ def main(argv: list[str] | None = None) -> int:
     for gid in missing:
         try:
             fc = fdw.get_json(f"{fdw.API}/feature/{gid}.geojson")
-            by_id.extend(fc.get("features", []))
         except fdw.HTTPFailure as exc:
-            print(f"warning: geometry for unit {gid} unavailable: {exc}", file=sys.stderr)
+            if exc.status != 404:
+                raise  # an outage stops the run; the next sync retries
+            print(f"warning: FDW answers 404 for the geometry of unit {gid}", file=sys.stderr)
+            continue
+        by_id.extend(feature_list(fc, gid))
     if by_id:
         write_gz(raw / "features" / "by_id.geojson.gz", {"type": "FeatureCollection", "features": by_id})
     manifest["features"]["by_id"] = len(by_id)
