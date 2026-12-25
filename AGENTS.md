@@ -15,7 +15,10 @@ FEWS NET's [data attribution terms](https://fews.net/data-attribution) require a
 pass-through of that requirement to anyone the data is shared with, and no implied endorsement.
 Every FDW record carries a `data_usage_policy`; only `Public` records ("may be made available for
 analysis by anyone") may be mirrored, and `tools/build_data.py` stops on any other value. Keep
-`license: other` with the two `license` links, and keep the attribution text in `tools/fews.py`.
+`license: other` and the attribution text in `tools/fews.py`. The root catalog and
+`acute-food-insecurity` carry two `license` links (attribution terms, FDW data usage policies);
+`regional-current-situation` carries only the attribution terms, because its shapefiles have no
+data usage policy (`license_links(fdw=False)` in `tools/make_catalog.py`).
 The code under `tools/` and `tests/` is Apache-2.0 (LICENSE).
 
 ### Generated files: edit the generator

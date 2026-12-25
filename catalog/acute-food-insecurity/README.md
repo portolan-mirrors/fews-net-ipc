@@ -99,7 +99,7 @@ The legend lists only the phases present in the newest analysis.
 
 ## Known limitations
 
-- The FDW API starts in 2011-01; FEWS NET's own page says its data date "back to June 2009". The 2009 and 2010 maps exist only as regional polygons in [ALL_HFIC.zip](https://shapefiles.fews.net/ALL_HFIC.zip), mirrored in the [regional collection](../regional-current-situation/README.md).
+- The FDW API starts in 2011-01; FEWS NET's own page says its data date "back to June 2009". This catalog covers July 2009 to December 2010 only through the regional polygons in [ALL_HFIC.zip](https://shapefiles.fews.net/ALL_HFIC.zip), mirrored in the [regional collection](../regional-current-situation/README.md).
 - The 2025 partition holds 39,697 rows, against 153,109 in 2024 and 162,582 in 2026: FDW holds few classifications with a period starting in 2025. FEWS NET does not explain the gap on its data pages.
 - 68 units (1,700 rows) have no geometry: FDW answers 404 for their feature. Their rows are kept with a null geometry.
 - FDW holds both an "allowing for assistance" and a "not allowing for assistance" row for some units and periods. Count units, not rows; see [AGENTS.md](AGENTS.md).

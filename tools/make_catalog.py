@@ -648,7 +648,7 @@ The legend lists only the phases present in the newest analysis.
 
 ## Known limitations
 
-- The FDW API starts in {rep['first_period'][:7]}; FEWS NET's own page says its data date "back to June 2009". The 2009 and 2010 maps exist only as regional polygons in [ALL_HFIC.zip]({fews.ARCHIVE_ZIP}), mirrored in the [regional collection](../{REGIONAL}/README.md).
+- The FDW API starts in {rep['first_period'][:7]}; FEWS NET's own page says its data date "back to June 2009". This catalog covers July 2009 to December 2010 only through the regional polygons in [ALL_HFIC.zip]({fews.ARCHIVE_ZIP}), mirrored in the [regional collection](../{REGIONAL}/README.md).
 {gaps}- {len(rep['units_without_geometry'])} units ({rep['rows_without_geometry']:,} rows) have no geometry: FDW answers 404 for their feature. Their rows are kept with a null geometry.
 - FDW holds both an "allowing for assistance" and a "not allowing for assistance" row for some units and periods. Count units, not rows; see [AGENTS.md](AGENTS.md).
 - `preference_rating` and `is_allowing_for_assistance` are not defined by FDW; `pct_phase3` to `pct_phase5` are always null.

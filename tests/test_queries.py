@@ -8,10 +8,11 @@ catalog grader reads); it fails on an error or on any row.
 
 The queries read the published URLs. Set QUERY_DATA_DIR to a local build
 (for example ../fews-net-ipc-work/publish) to run them against local files
-before publishing: each published file URL whose file exists in that
-directory is rewritten to it. Other URLs, and URL prefixes that a query
-completes itself, still read the bucket (a sync rebuilds only the partitions
-that changed).
+before publishing. A data file that exists there is read there. The item
+index (items.parquet) and the directory prefix that a recipe completes from
+it are read locally together, and only when the local build holds every
+partition the index lists; otherwise both read the bucket (a regional-only
+sync builds no FDW partitions).
 
 Marker before a fence, on its own line:
     <!-- query: no-rows -->   the query may return no rows

@@ -372,7 +372,7 @@
   {
    "name": "geographic_group",
    "type": "string",
-   "description": "UN M49-style geographic group FDW assigns to the country (for example 'Eastern Africa'). Null for one country."
+   "description": "Geographic group FDW assigns to the country (for example 'Eastern Africa'). Null for one country."
   },
   {
    "name": "year",

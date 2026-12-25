@@ -126,7 +126,7 @@ API_COLUMNS = [
     ("fewsnet_region", "VARCHAR", "FEWS NET region of the country (East Africa, West Africa, "
                                   "Southern Africa, Asia, Middle East and Europe, Latin America "
                                   "and Caribbean)."),
-    ("geographic_group", "VARCHAR", "UN M49-style geographic group FDW assigns to the country "
+    ("geographic_group", "VARCHAR", "Geographic group FDW assigns to the country "
                                     "(for example 'Eastern Africa'). Null for one country."),
     ("scenario", "VARCHAR", "FDW scenario code: `CS` current situation, `ML1` near-term "
                             "projection, `ML2` medium-term projection, `ML` most likely (the "
