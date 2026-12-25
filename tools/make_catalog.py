@@ -92,14 +92,19 @@ def nav_markdown(json_path: str) -> str:
             f"[Hosting repository]({fews.HOSTING})")
 
 
-def license_links() -> list[dict]:
-    return [
-        link("license", fews.ATTRIBUTION_PAGE, "text/html",
-             "FEWS NET data attribution: terms of use and attribution policy"),
-        link("license", fews.USAGE_POLICY_PAGE, "text/html",
-             "FEWS NET data usage policies ('Public: The source data may be made available "
-             "for analysis by anyone')"),
-    ]
+def license_links(fdw: bool = True) -> list[dict]:
+    """The attribution terms, and for FDW data its data usage policies.
+
+    Only FDW records carry a data usage policy; the regional shapefiles do not.
+    """
+    links = [link("license", fews.ATTRIBUTION_PAGE, "text/html",
+                  "FEWS NET data attribution: terms of use and attribution policy")]
+    if fdw:
+        links.append(link("license", fews.USAGE_POLICY_PAGE, "text/html",
+                          "FEWS NET data usage policies for FDW records (all mirrored FDW records "
+                          "are 'Public: The source data may be made available for analysis by "
+                          "anyone')"))
+    return links
 
 
 def providers(processing: str) -> list[dict]:
@@ -359,8 +364,8 @@ def fdw_collection(rep: dict, up: dict, items: list[dict], mirror: dict) -> dict
              "Newest analysis of each country, PMTiles (layer: latest)",
              **{"pmtiles:layers": ["latest"]}),
         link("related", f"../{REGIONAL}/collection.json", "application/json",
-             "Regional current-situation maps, July 2009 to October 2022 (the only FEWS NET "
-             "source for 2009 and 2010)"),
+             "Regional current-situation maps, July 2009 to October 2022 (covers July 2009 to "
+             "December 2010, before the FDW API starts)"),
         *[link("item", f"./{i['id']}/{i['id']}.json", "application/geo+json", i["properties"]["title"])
           for i in sorted(items, key=lambda i: i["id"])],
         *nav_links(f"{COLL}/collection.json", COLL_TITLE),
@@ -521,7 +526,7 @@ def regional_collection(rep: dict, up: dict) -> dict:
             link("agents", "./AGENTS.md", "text/markdown", "Collection agent guide"),
             link("via", fews.DATA_PAGE, "text/html",
                  "FEWS NET acute food insecurity classification data (original source)"),
-            *license_links(),
+            *license_links(fdw=False),
             link("pmtiles", f"./{REGIONAL}.pmtiles", "application/vnd.pmtiles",
                  f"Regional maps, PMTiles (layer: {REGIONAL})",
                  **{"pmtiles:layers": [REGIONAL]}),

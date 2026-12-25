@@ -4,8 +4,8 @@
     python3 tools/fetch_archive.py --work ../fews-net-ipc-work [--probe]
 
 The archive (about 666 MB) holds the regional current-situation shapefiles
-from July 2009, the only FEWS NET source for 2009 and 2010: the FDW API
-starts in January 2011. The file was last modified in June 2023, so the
+from July 2009; the FDW API starts in January 2011, so the archive covers
+July 2009 to December 2010 for this catalog. The file was last modified in June 2023, so the
 sync probes it with one HEAD request and downloads it only when its ETag,
 Last-Modified or Content-Length moved.
 

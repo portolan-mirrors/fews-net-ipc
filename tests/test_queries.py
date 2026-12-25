@@ -60,6 +60,14 @@ def claims():
                 yield md.relative_to(ROOT), m.group(1)[hit.start():].strip()
 
 
+def complete(directory: Path) -> bool:
+    index = directory / "items.parquet"
+    if not index.is_file():
+        return False
+    ids = [r[0] for r in duckdb.sql(f"SELECT id FROM read_parquet('{index}')").fetchall()]
+    return all((directory / i / f"{i}.parquet").is_file() for i in ids)
+
+
 def localize(sql: str, local: str | None) -> str:
     if not local:
         return sql
@@ -68,10 +76,18 @@ def localize(sql: str, local: str | None) -> str:
     def swap(m: re.Match) -> str:
         rel = m.group(0)[len(PUBLIC):]
         path = base / rel
-        # Only a file: a directory prefix (a query that builds its file list
-        # from items.parquet) keeps reading the bucket, since a sync stages
-        # only the partitions that changed.
-        return str(path) if path.is_file() else m.group(0)
+        if path.is_file():
+            if path.name == "items.parquet" and not complete(path.parent):
+                return m.group(0)
+            return str(path)
+        # A directory prefix that a query completes from items.parquet: read
+        # it locally only when the local build holds every partition its
+        # local index lists (an FDW sync rebuilds them all); else the bucket
+        # (a regional-only sync has only items.parquet locally). The index
+        # itself follows the same choice so the two always agree.
+        if path.is_dir() and complete(path):
+            return str(path) + ("/" if rel.endswith("/") else "")
+        return m.group(0)
 
     return URL.sub(swap, sql)
 

@@ -62,9 +62,10 @@ The [regional collection](../regional-current-situation/AGENTS.md) has no unit o
 ## Coordinates
 
 `geometry` is WKB in OGC:CRS84 (longitude, latitude, degrees), as FDW serves it. Areas and distances need a spheroid. DuckDB 2.0 refuses `ST_Area_Spheroid` until you state the axis order: run `SET geometry_always_xy = true;` first, as the area recipe below does. Polygons are classification units; `idp_camp` rows are points; a few `admin0` outlines are lines. Some FDW unit geometries are not valid OGC geometries; wrap them in `ST_MakeValid` before overlay operations.
-<!-- claim check: idp_camp rows are points
+<!-- claim check: idp_camp rows are points (a point's bbox has no width or height)
 SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2026/2026.parquet')
-WHERE unit_type = 'idp_camp' AND geometry IS NOT NULL AND ST_GeometryType(geometry)::VARCHAR <> 'POINT'
+WHERE unit_type = 'idp_camp' AND geometry IS NOT NULL
+  AND (bbox.xmin <> bbox.xmax OR bbox.ymin <> bbox.ymax)
 -->
 
 ## Partitions

@@ -204,7 +204,7 @@
    "rel": "license",
    "href": "https://help.fews.net/fde/v3/data-usage-policies-and-permissions",
    "type": "text/html",
-   "title": "FEWS NET data usage policies ('Public: The source data may be made available for analysis by anyone')"
+   "title": "FEWS NET data usage policies for FDW records (all mirrored FDW records are 'Public: The source data may be made available for analysis by anyone')"
   },
   {
    "rel": "pmtiles",
@@ -219,7 +219,7 @@
    "rel": "related",
    "href": "../regional-current-situation/collection.json",
    "type": "application/json",
-   "title": "Regional current-situation maps, July 2009 to October 2022 (the only FEWS NET source for 2009 and 2010)"
+   "title": "Regional current-situation maps, July 2009 to October 2022 (covers July 2009 to December 2010, before the FDW API starts)"
   },
   {
    "rel": "item",
