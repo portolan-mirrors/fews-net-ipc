@@ -1,0 +1,133 @@
+{
+ "version": 8,
+ "name": "FEWS NET: Medium-term projection, newest analysis",
+ "metadata": {
+  "portolan:collection": "acute-food-insecurity",
+  "description": "The most likely phase in the second part of the newest projection of each country."
+ },
+ "sources": {
+  "latest": {
+   "type": "vector",
+   "url": "pmtiles://../latest.pmtiles",
+   "attribution": "FEWS NET (fews.net)"
+  }
+ },
+ "layers": [
+  {
+   "id": "medium-term-projection-fill",
+   "type": "fill",
+   "source": "latest",
+   "source-layer": "latest",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "scenario"
+     ],
+     "ML2"
+    ],
+    [
+     "==",
+     [
+      "geometry-type"
+     ],
+     "Polygon"
+    ]
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "phase_name"
+     ],
+     "Minimal",
+     "#CDFACD",
+     "Stressed",
+     "#FAE61E",
+     "Crisis",
+     "#E67800",
+     "Emergency",
+     "#C80000",
+     "#d9d9d9"
+    ],
+    "fill-opacity": 0.9
+   }
+  },
+  {
+   "id": "medium-term-projection-outline",
+   "type": "line",
+   "source": "latest",
+   "source-layer": "latest",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "scenario"
+     ],
+     "ML2"
+    ],
+    [
+     "==",
+     [
+      "geometry-type"
+     ],
+     "Polygon"
+    ]
+   ],
+   "paint": {
+    "line-color": "rgba(60,60,60,0.45)",
+    "line-width": 0.4
+   }
+  },
+  {
+   "id": "medium-term-projection-camps",
+   "type": "circle",
+   "source": "latest",
+   "source-layer": "latest",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "scenario"
+     ],
+     "ML2"
+    ],
+    [
+     "==",
+     [
+      "geometry-type"
+     ],
+     "Point"
+    ]
+   ],
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "phase_name"
+     ],
+     "Minimal",
+     "#CDFACD",
+     "Stressed",
+     "#FAE61E",
+     "Crisis",
+     "#E67800",
+     "Emergency",
+     "#C80000",
+     "#d9d9d9"
+    ],
+    "circle-radius": 4,
+    "circle-stroke-color": "#333333",
+    "circle-stroke-width": 0.8
+   }
+  }
+ ]
+}

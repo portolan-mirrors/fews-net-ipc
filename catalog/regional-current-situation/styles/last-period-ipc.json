@@ -1,0 +1,90 @@
+{
+ "version": 8,
+ "name": "FEWS NET regional maps: October 2022, IPC scale",
+ "metadata": {
+  "portolan:collection": "regional-current-situation",
+  "description": "The last regional current-situation map in the archive, October 2022, on the IPC scale."
+ },
+ "sources": {
+  "regional-current-situation": {
+   "type": "vector",
+   "url": "pmtiles://../regional-current-situation.pmtiles",
+   "attribution": "FEWS NET (fews.net)"
+  }
+ },
+ "layers": [
+  {
+   "id": "last-period-ipc-fill",
+   "type": "fill",
+   "source": "regional-current-situation",
+   "source-layer": "regional-current-situation",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "period"
+     ],
+     "2022-10-01"
+    ],
+    [
+     "==",
+     [
+      "get",
+      "idp"
+     ],
+     false
+    ]
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "phase_name"
+     ],
+     "Minimal",
+     "#CDFACD",
+     "Stressed",
+     "#FAE61E",
+     "Crisis",
+     "#E67800",
+     "Emergency",
+     "#C80000",
+     "#d9d9d9"
+    ],
+    "fill-opacity": 0.9
+   }
+  },
+  {
+   "id": "last-period-ipc-outline",
+   "type": "line",
+   "source": "regional-current-situation",
+   "source-layer": "regional-current-situation",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "period"
+     ],
+     "2022-10-01"
+    ],
+    [
+     "==",
+     [
+      "get",
+      "idp"
+     ],
+     false
+    ]
+   ],
+   "paint": {
+    "line-color": "rgba(60,60,60,0.35)",
+    "line-width": 0.3
+   }
+  }
+ ]
+}

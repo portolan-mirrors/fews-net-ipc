@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2012",
+ "collection": "acute-food-insecurity",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -92.241493,
+     -26.8664
+    ],
+    [
+     74.879431,
+     -26.8664
+    ],
+    [
+     74.879431,
+     38.483426
+    ],
+    [
+     -92.241493,
+     38.483426
+    ],
+    [
+     -92.241493,
+     -26.8664
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -92.241493,
+  -26.8664,
+  74.879431,
+  38.483426
+ ],
+ "properties": {
+  "title": "FEWS NET classifications, 2012",
+  "description": "Every FEWS NET acute food insecurity data point whose period starts in 2012 (`projection_start` 2012-01-01 to 2012-10-01), from 20 countries.",
+  "datetime": null,
+  "start_datetime": "2012-01-01T00:00:00Z",
+  "end_datetime": "2012-12-31T23:59:59Z",
+  "table:row_count": 47324,
+  "updated": "2026-12-25T05:30:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2012.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Classifications with projection_start in 2012, GeoParquet",
+   "description": "Every FDW field, the derived columns and the unit geometry; one row per data point. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 29746276,
+   "file:checksum": "12201d6d285e59270b1516e297dab89af356d8a7471569a19107916e110be3434f76",
+   "table:row_count": 47324,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "FEWS NET acute food insecurity classifications"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "FEWS NET acute food insecurity classifications by unit, 2011 to present"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "FEWS NET acute food insecurity classifications by unit, 2011 to present"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2012/2012.json",
+   "type": "application/json",
+   "title": "FEWS NET classifications, 2012"
+  },
+  {
+   "rel": "via",
+   "href": "https://help.fews.net/fde/v3/fews-net-api",
+   "type": "text/html",
+   "title": "FEWS NET API (original source)"
+  }
+ ]
+}

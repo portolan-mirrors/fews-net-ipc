@@ -1,0 +1,614 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+ ],
+ "id": "acute-food-insecurity",
+ "title": "FEWS NET acute food insecurity classifications by unit, 2011 to present",
+ "description": "The acute food insecurity classifications of the [Famine Early Warning Systems Network (FEWS NET)](https://fews.net/): an IPC-compatible phase, from 1 Minimal to 5 Famine, for each food security classification unit (an administrative area, often split by livelihood zone), for the current situation and the near- and medium-term projections, in 45 countries from 2011-01. Pulled from the [FEWS NET Data Warehouse API](https://help.fews.net/fde/v3/fews-net-api) with every field unchanged, joined to the boundary of each unit, and stored as one GeoParquet per year of `projection_start`. FEWS NET analysis is IPC-compatible: it uses IPC protocols but is not an IPC consensus classification ([FEWS NET](https://fews.net/about/integrated-phase-classification)). Read the [agent guide](AGENTS.md) before you count or compare.",
+ "license": "other",
+ "keywords": [
+  "food security",
+  "acute food insecurity",
+  "IPC",
+  "IPC-compatible",
+  "FEWS NET",
+  "famine",
+  "early warning",
+  "humanitarian",
+  "livelihood zones",
+  "projections"
+ ],
+ "providers": [
+  {
+   "name": "Famine Early Warning Systems Network (FEWS NET)",
+   "description": "Produces the acute food insecurity classifications and the unit boundaries, and serves them through the FEWS NET Data Warehouse.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://fews.net/"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Pulls the FDW ipcphase and feature endpoints each month, joins the phases to the unit geometries, writes year-partitioned GeoParquet, PMTiles, styles and documentation, and hosts the mirror on Source Cooperative. Values are copied unchanged; the derived columns are listed in table:columns.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/fews-net-ipc",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "Famine Early Warning Systems Network (FEWS NET), https://fews.net/",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -92.241493,
+     -30.668964,
+     88.201759,
+     52.375373
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "2011-01-01T00:00:00Z",
+     "2027-05-31T23:59:59Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T05:30:00Z",
+ "fews:newest_current_situation": "2026-10-01",
+ "fews:newest_report": "2026-11-01",
+ "processing_notes": "tools/fetch_fdw.py requests `https://fdw.fews.net/api/ipcphase/?format=json&country_code=<CC>` for every FDW country (three requests at a time, retries with backoff, User-Agent `portolan-mirror/1.0 (+https://github.com/portolan-mirrors/fews-net-ipc)`) and the geometry of every unit the records use from `https://fdw.fews.net/api/feature.geojson?country_code=<CC>&unit_type=<type>`, then `/api/feature/<id>.geojson` for the rest. tools/build_data.py refuses any record whose `data_usage_policy` is not Public, any unknown field, scenario, scale, status or unit type, and any value outside 0 to 5; joins each record to its unit geometry on `geographic_unit`; adds `year`, `scenario_group`, `phase`, `phase_name` and four unit columns; and writes GeoParquet 1.1 (zstd, bbox covering) per year, sorted by country, unit, period and scenario. The PMTiles (tippecanoe, zoom 0 to 10) hold the newest analysis per country and scenario. The monthly sync asks FDW for records modified since the last sync (`modified_after`) and rebuilds when any exist. Last data change: 2026-12-25T05:30:00Z.",
+ "assets": {
+  "items": {
+   "href": "./items.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Item index (stac-geoparquet)",
+   "description": "One row per year item, with its assets and extents: the stac-geoparquet mirror of the item JSON.",
+   "roles": [
+    "collection-mirror"
+   ],
+   "file:size": 15358,
+   "file:checksum": "1220dbfbc520a7c9c2ff18063da6522699eef83324d65297c87bbdbdf998ee681587"
+  },
+  "pmtiles": {
+   "href": "./latest.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Newest analysis of each country, PMTiles (layer: latest)",
+   "description": "Vector tiles, zoom 0 to 10: for each country FEWS NET still classifies, the area classifications of its newest current-situation, near-term and medium-term analysis (`scenario`). Carries only `country_code`, `country`, `scenario`, `scenario_group`, `projection_start`, `projection_end`, `reporting_date`, `phase`, `phase_name`, `description`, `is_allowing_for_assistance`, `classification_scale`, `unit_type`, `fnid`, `geographic_unit_full_name`; query the GeoParquet for the rest.",
+   "roles": [
+    "visual",
+    "overview"
+   ],
+   "file:size": 43506749,
+   "file:checksum": "12205a3fac54ffe27c783db7538abaa1241f71ff6c8907bdf3365bbce7d6d40fd9f8",
+   "pmtiles:layers": [
+    "latest"
+   ]
+  },
+  "style-current-situation": {
+   "href": "./styles/current-situation.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Current situation, newest analysis",
+   "description": "The IPC-compatible phase of each unit in the newest current-situation analysis of each country. Classes: Minimal, Stressed, Crisis, Emergency.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 2025,
+   "file:checksum": "1220825e3991d181da8281c861d6e48560d7127b56ee34cb2f3f71459ecab52dc1f2"
+  },
+  "style-near-term-projection": {
+   "href": "./styles/near-term-projection.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Near-term projection, newest analysis",
+   "description": "The most likely phase in the first part of the newest projection of each country. Classes: Minimal, Stressed, Crisis, Emergency.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 2026,
+   "file:checksum": "122024ba8be4e0f2592f82509ca11a14831bf2d1925e2bcb3c00067866003adc5bda"
+  },
+  "style-medium-term-projection": {
+   "href": "./styles/medium-term-projection.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Medium-term projection, newest analysis",
+   "description": "The most likely phase in the second part of the newest projection of each country. Classes: Minimal, Stressed, Crisis, Emergency.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 2035,
+   "file:checksum": "12203430fb1d2b02a37fc77cd7335d8816b7266af682ed4f607c0cf654c643f26cb0"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "Current situation, newest analysis, over a light basemap",
+   "description": "Render of the default style over a light basemap at the collection's extent.",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 316458,
+   "file:checksum": "12204a1303941eb57dbb6b9aa91c0fcbddd2fb040d3648b3c21c800daaccada9bc29"
+  }
+ },
+ "item_assets": {
+  "data": {
+   "type": "application/vnd.apache.parquet",
+   "roles": [
+    "data"
+   ],
+   "title": "Year partition, GeoParquet"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "FEWS NET acute food insecurity classifications"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "FEWS NET acute food insecurity classifications"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/collection.json",
+   "type": "application/json",
+   "title": "FEWS NET acute food insecurity classifications by unit, 2011 to present"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://fews.net/data/acute-food-insecurity",
+   "type": "text/html",
+   "title": "FEWS NET acute food insecurity classification data (original source)"
+  },
+  {
+   "rel": "via",
+   "href": "https://help.fews.net/fde/v3/fews-net-api",
+   "type": "text/html",
+   "title": "FEWS NET API: the ipcphase and feature endpoints"
+  },
+  {
+   "rel": "license",
+   "href": "https://fews.net/data-attribution",
+   "type": "text/html",
+   "title": "FEWS NET data attribution: terms of use and attribution policy"
+  },
+  {
+   "rel": "license",
+   "href": "https://help.fews.net/fde/v3/data-usage-policies-and-permissions",
+   "type": "text/html",
+   "title": "FEWS NET data usage policies ('Public: The source data may be made available for analysis by anyone')"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./latest.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Newest analysis of each country, PMTiles (layer: latest)",
+   "pmtiles:layers": [
+    "latest"
+   ]
+  },
+  {
+   "rel": "related",
+   "href": "../regional-current-situation/collection.json",
+   "type": "application/json",
+   "title": "Regional current-situation maps, July 2009 to October 2022 (the only FEWS NET source for 2009 and 2010)"
+  },
+  {
+   "rel": "item",
+   "href": "./2011/2011.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2011"
+  },
+  {
+   "rel": "item",
+   "href": "./2012/2012.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2012"
+  },
+  {
+   "rel": "item",
+   "href": "./2013/2013.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2013"
+  },
+  {
+   "rel": "item",
+   "href": "./2014/2014.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2014"
+  },
+  {
+   "rel": "item",
+   "href": "./2015/2015.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2015"
+  },
+  {
+   "rel": "item",
+   "href": "./2016/2016.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2016"
+  },
+  {
+   "rel": "item",
+   "href": "./2017/2017.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2017"
+  },
+  {
+   "rel": "item",
+   "href": "./2018/2018.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2018"
+  },
+  {
+   "rel": "item",
+   "href": "./2019/2019.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2019"
+  },
+  {
+   "rel": "item",
+   "href": "./2020/2020.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2020"
+  },
+  {
+   "rel": "item",
+   "href": "./2021/2021.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2021"
+  },
+  {
+   "rel": "item",
+   "href": "./2022/2022.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2022"
+  },
+  {
+   "rel": "item",
+   "href": "./2023/2023.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2023"
+  },
+  {
+   "rel": "item",
+   "href": "./2024/2024.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2024"
+  },
+  {
+   "rel": "item",
+   "href": "./2025/2025.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2025"
+  },
+  {
+   "rel": "item",
+   "href": "./2026/2026.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2026"
+  },
+  {
+   "rel": "item",
+   "href": "./2027/2027.json",
+   "type": "application/geo+json",
+   "title": "FEWS NET classifications, 2027"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/collection.json",
+   "type": "text/html",
+   "title": "FEWS NET acute food insecurity classifications by unit, 2011 to present in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/fews-net-ipc",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/fews-net-ipc/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/fews-net-ipc",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ],
+ "table:columns": [
+  {
+   "name": "id",
+   "type": "int64",
+   "description": "FDW id of the data point. Unique in the table; the key for joins back to the API (`/api/ipcphase/<id>/`)."
+  },
+  {
+   "name": "country_code",
+   "type": "string",
+   "description": "ISO 3166-1 alpha-2 code of the country (FDW: 'Country ISO 3166-1 alpha-2 Code')."
+  },
+  {
+   "name": "country",
+   "type": "string",
+   "description": "Country name as FDW gives it."
+  },
+  {
+   "name": "fewsnet_region",
+   "type": "string",
+   "description": "FEWS NET region of the country (East Africa, West Africa, Southern Africa, Asia, Middle East and Europe, Latin America and Caribbean)."
+  },
+  {
+   "name": "geographic_group",
+   "type": "string",
+   "description": "UN M49-style geographic group FDW assigns to the country (for example 'Eastern Africa'). Null for one country."
+  },
+  {
+   "name": "year",
+   "type": "int32",
+   "description": "Year of `projection_start`; the partition key. A medium-term projection published in November lands in the next year's partition."
+  },
+  {
+   "name": "scenario",
+   "type": "string",
+   "description": "FDW scenario code: `CS` current situation, `ML1` near-term projection, `ML2` medium-term projection, `ML` most likely (the national highest-household rows of a Food Assistance Outlook Brief). See `scenario_group`."
+  },
+  {
+   "name": "scenario_name",
+   "type": "string",
+   "description": "FDW's name of the scenario, unchanged. The two projection names end in a space ('Near Term Projection ')."
+  },
+  {
+   "name": "scenario_group",
+   "type": "string",
+   "description": "`current` for `CS`, `projection` for `ML1`, `ML2` and `ML`. Added by this mirror."
+  },
+  {
+   "name": "projection_start",
+   "type": "date",
+   "description": "First day of the period the classification describes. For `CS` the analysis month; for projections the first month of the projection. The year partition is the year of this date."
+  },
+  {
+   "name": "projection_end",
+   "type": "date",
+   "description": "Last day of the period the classification describes."
+  },
+  {
+   "name": "reporting_date",
+   "type": "date",
+   "description": "Month of the FEWS NET report that published the classification (Food Security Outlook, Outlook Update or Key Message Update; see `source_document`)."
+  },
+  {
+   "name": "phase",
+   "type": "int32",
+   "description": "IPC-compatible phase 1 to 5 (`value` as an integer). Null when `value` is null or 0. 1 Minimal, 2 Stressed, 3 Crisis, 4 Emergency, 5 Famine. Added by this mirror."
+  },
+  {
+   "name": "phase_name",
+   "type": "string",
+   "description": "Area-level IPC name of `phase` (FEWS NET 'What is the IPC?'): Minimal, Stressed, Crisis, Emergency, Famine. Added by this mirror."
+  },
+  {
+   "name": "value",
+   "type": "float64",
+   "description": "The value of the data point (FDW: 'The value of the data point during the reporting period'): the phase number 1 to 5 as FDW stores it. 0 on a few rows and null where `status` is not `Collected`. `phase` is the same number as an integer."
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "description": "FDW's label of the value, unchanged: the phase name, sometimes with a qualifier ('Emergency (outcomes may be worse)', 'Famine with reasonable evidence', 'Famine Likely'). `phase_name` is the plain IPC name."
+  },
+  {
+   "name": "is_allowing_for_assistance",
+   "type": "boolean",
+   "description": "FDW's assistance flag; the data series names read 'Allowing for assistance' (true) or 'Not allowing for assistance' (false). FDW does not define it; see the agent guide. Null on some 2011 to 2013 rows."
+  },
+  {
+   "name": "classification_scale",
+   "type": "string",
+   "description": "Scale of the classification (FDW code list: IPC 2.0, IPC 3.0, IPC 3.1, IPC 3.1-aligned, IPC Highest Household, FNFIS, CH). `IPC Highest Household` rows classify a whole country by its worst-off households, not an area."
+  },
+  {
+   "name": "status",
+   "type": "string",
+   "description": "FDW collection status of the data point: `Collected`, `Not Projected`, `Not Available` or `Missing Historic Data` (FDW code list). `value` is null unless `Collected`."
+  },
+  {
+   "name": "unit_type",
+   "type": "string",
+   "description": "Type of the geographic unit (`fsc_admin_lhz`, `fsc_admin`, `fsc_lhz`, `fsc_rm_admin`, `fsc_urban`, `idp_camp`, `national_park`, `admin0`); see the README."
+  },
+  {
+   "name": "geographic_unit",
+   "type": "int64",
+   "description": "FDW id of the geographic unit. The join key to the geometry (`/api/feature/<id>.geojson`)."
+  },
+  {
+   "name": "fnid",
+   "type": "string",
+   "description": "FEWS NET id of the geographic unit (FDW: 'Geographic unit code'), for example `TD2022C3070105`. One per `geographic_unit`."
+  },
+  {
+   "name": "geographic_unit_name",
+   "type": "string",
+   "description": "Name of the geographic unit, often a livelihood zone name."
+  },
+  {
+   "name": "geographic_unit_full_name",
+   "type": "string",
+   "description": "Name of the unit with its administrative parents, comma-separated."
+  },
+  {
+   "name": "unit_layer_name",
+   "type": "string",
+   "description": "FDW boundary layer the unit's geometry comes from, for example `TD_Admin2_LHZ_2022_1`. From `/api/feature/`."
+  },
+  {
+   "name": "unit_set_version",
+   "type": "string",
+   "description": "FDW name of the boundary set version of the unit. From `/api/feature/`."
+  },
+  {
+   "name": "unit_start_date",
+   "type": "date",
+   "description": "First day the unit's boundary is valid. From `/api/feature/`."
+  },
+  {
+   "name": "unit_end_date",
+   "type": "date",
+   "description": "Last day the unit's boundary is valid; null while current. From `/api/feature/`."
+  },
+  {
+   "name": "source_organization",
+   "type": "string",
+   "description": "Organization the data come from: always FEWS NET, sometimes with the country ('FEWS NET, Sudan')."
+  },
+  {
+   "name": "source_document",
+   "type": "string",
+   "description": "FDW source document: the FEWS NET report series, for example 'Food Security Outlook, Chad'."
+  },
+  {
+   "name": "document_type",
+   "type": "string",
+   "description": "FDW document type; 'Acute Food Insecurity Classification' on every row."
+  },
+  {
+   "name": "data_usage_policy",
+   "type": "string",
+   "description": "FDW data usage policy. 'Public' on every row: 'The source data may be made available for analysis by anyone' (FEWS NET data usage policies). The build refuses any other value."
+  },
+  {
+   "name": "preference_rating",
+   "type": "int64",
+   "description": "FDW preference rating of the data series (observed: 90 `CS`, 85 `ML1`, 80 `ML2`, 10 `ML`). FDW does not define it."
+  },
+  {
+   "name": "dataseries",
+   "type": "int64",
+   "description": "FDW id of the data series: one unit, scale, scenario and assistance flag over time."
+  },
+  {
+   "name": "dataseries_name",
+   "type": "string",
+   "description": "FDW name of the data series: unit (with the dates of its boundary version), scale, scenario and assistance flag."
+  },
+  {
+   "name": "datacollection",
+   "type": "int64",
+   "description": "FDW id of the data collection (one report's set of classifications)."
+  },
+  {
+   "name": "datacollectionperiod",
+   "type": "int64",
+   "description": "FDW id of the data collection period."
+  },
+  {
+   "name": "datasourcedocument",
+   "type": "int64",
+   "description": "FDW id of `source_document`."
+  },
+  {
+   "name": "datasourceorganization",
+   "type": "int64",
+   "description": "FDW id of `source_organization`."
+  },
+  {
+   "name": "collection_schedule",
+   "type": "string",
+   "description": "FDW collection schedule; 'Ad Hoc' on every row."
+  },
+  {
+   "name": "collection_status",
+   "type": "string",
+   "description": "FDW status of the data collection (code list: Draft, Submitted, Under Review, Published, Updating). 'Published' on every row."
+  },
+  {
+   "name": "collection_status_changed",
+   "type": "datetime",
+   "description": "When `collection_status` last changed (UTC as FDW gives it, no zone)."
+  },
+  {
+   "name": "created",
+   "type": "datetime",
+   "description": "When FDW created the data point."
+  },
+  {
+   "name": "modified",
+   "type": "datetime",
+   "description": "When FDW last modified the data point. The sync's change signal (`modified_after`)."
+  },
+  {
+   "name": "status_changed",
+   "type": "datetime",
+   "description": "When `status` last changed."
+  },
+  {
+   "name": "specialization_type",
+   "type": "string",
+   "description": "FDW internal type of the data point ('/IPCPhase/')."
+  },
+  {
+   "name": "dataseries_specialization_type",
+   "type": "string",
+   "description": "FDW internal type of the data series ('/IPCClassification/')."
+  },
+  {
+   "name": "pct_phase3",
+   "type": "float64",
+   "description": "FDW field; null on every row mirrored so far. FDW does not define it."
+  },
+  {
+   "name": "pct_phase4",
+   "type": "float64",
+   "description": "FDW field; null on every row mirrored so far."
+  },
+  {
+   "name": "pct_phase5",
+   "type": "float64",
+   "description": "FDW field; null on every row mirrored so far."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Geometry of the geographic unit from FDW `/api/feature/<geographic_unit>.geojson`, WKB, OGC:CRS84 (longitude, latitude; FDW serves EPSG:4326). Polygons and multipolygons for classification units, points for camps, and for `admin0` the country outline (a few are lines). Null for the units whose feature FDW does not serve (see the agent guide)."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Bounding box of the geometry (GeoParquet 1.1 covering), for bbox-filtered reads. Null with the geometry."
+  }
+ ],
+ "table:row_count": 1361193
+}

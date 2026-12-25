@@ -1,0 +1,90 @@
+{
+ "version": 8,
+ "name": "FEWS NET regional maps: July 2009, FNFIS scale",
+ "metadata": {
+  "portolan:collection": "regional-current-situation",
+  "description": "The first regional current-situation map, July 2009, on the FEWS NET Food Insecurity Severity Scale (FNFIS) used before March 2011."
+ },
+ "sources": {
+  "regional-current-situation": {
+   "type": "vector",
+   "url": "pmtiles://../regional-current-situation.pmtiles",
+   "attribution": "FEWS NET (fews.net)"
+  }
+ },
+ "layers": [
+  {
+   "id": "first-period-fnfis-fill",
+   "type": "fill",
+   "source": "regional-current-situation",
+   "source-layer": "regional-current-situation",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "period"
+     ],
+     "2009-07-01"
+    ],
+    [
+     "==",
+     [
+      "get",
+      "idp"
+     ],
+     false
+    ]
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "phase_name"
+     ],
+     "No Acute Food Insecurity",
+     "#CDFACD",
+     "Moderately Food Insecure",
+     "#FAE61E",
+     "Highly Food Insecure",
+     "#E67800",
+     "Extremely Food Insecure",
+     "#C80000",
+     "#d9d9d9"
+    ],
+    "fill-opacity": 0.9
+   }
+  },
+  {
+   "id": "first-period-fnfis-outline",
+   "type": "line",
+   "source": "regional-current-situation",
+   "source-layer": "regional-current-situation",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "period"
+     ],
+     "2009-07-01"
+    ],
+    [
+     "==",
+     [
+      "get",
+      "idp"
+     ],
+     false
+    ]
+   ],
+   "paint": {
+    "line-color": "rgba(60,60,60,0.35)",
+    "line-width": 0.3
+   }
+  }
+ ]
+}

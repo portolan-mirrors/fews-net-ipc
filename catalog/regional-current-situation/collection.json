@@ -1,0 +1,299 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+ ],
+ "id": "regional-current-situation",
+ "title": "FEWS NET regional current-situation maps, July 2009 to October 2022",
+ "description": "FEWS NET's historical regional current-situation maps, from [ALL_HFIC.zip](https://shapefiles.fews.net/ALL_HFIC.zip) on the [acute food insecurity data page](https://fews.net/data/acute-food-insecurity): one map per region every three or four months from 2009-07 to 2022-10, as polygons of equal phase with no unit or country. It is the only FEWS NET source for July 2009 to December 2010, which the [unit-level collection](../acute-food-insecurity/README.md) lacks. Before March 2011 the phases are on FEWS NET's own Food Insecurity Severity Scale (FNFIS), not the IPC. Read the [agent guide](AGENTS.md) first.",
+ "license": "other",
+ "keywords": [
+  "food security",
+  "acute food insecurity",
+  "IPC",
+  "FNFIS",
+  "FEWS NET",
+  "historical",
+  "regional maps"
+ ],
+ "providers": [
+  {
+   "name": "Famine Early Warning Systems Network (FEWS NET)",
+   "description": "Produces the acute food insecurity classifications and the unit boundaries, and serves them through the FEWS NET Data Warehouse.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://fews.net/"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Converts the regional shapefiles of ALL_HFIC.zip to one GeoParquet with PMTiles, styles and documentation, and hosts the mirror on Source Cooperative.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/fews-net-ipc",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "Famine Early Warning Systems Network (FEWS NET), https://fews.net/",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -92.241493,
+     -26.868685,
+     74.879431,
+     38.483426
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "2009-07-01T00:00:00Z",
+     "2022-10-01T00:00:00Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T05:30:00Z",
+ "processing_notes": "tools/fetch_archive.py downloads https://shapefiles.fews.net/ALL_HFIC.zip (HTTP Last-Modified Fri, 30 Jun 2023 11:49:03 GMT). tools/build_data.py reads each of its 237 shapefiles with GDAL, takes the region and month from the file name and the `CS` and `HA0` columns as `cs` and `ha0`, sets `scale` from the month (FNFIS before March 2011), and writes one GeoParquet 1.1 and PMTiles. 16 shapefiles have no .prj; their coordinates are checked to be degrees and kept as WGS 84. The sync re-checks the archive's ETag each month.",
+ "assets": {
+  "data": {
+   "href": "./regional-current-situation.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Regional current-situation polygons, every period, GeoParquet",
+   "description": "One row per polygon of each regional shapefile in ALL_HFIC.zip, with the region, the month, the scale and the phase.",
+   "roles": [
+    "data"
+   ],
+   "file:checksum": "12203345b0cb5f031cba0d8106231b6fe96f460d9b6e52e058fd01ccf13b94d5ea93",
+   "file:size": 447271174,
+   "table:row_count": 6106,
+   "table:primary_geometry": "geometry"
+  },
+  "pmtiles": {
+   "href": "./regional-current-situation.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Regional maps, PMTiles (layer: regional-current-situation)",
+   "description": "Vector tiles, zoom 0 to 10, of every period: filter on `period` to draw one map. Carries only `region`, `period`, `scale`, `cs`, `phase`, `phase_name`, `ha0`, `idp`.",
+   "roles": [
+    "visual",
+    "overview"
+   ],
+   "file:checksum": "12204da998f871958ddc187719ddfb15a72ede44b42057ad6f28a3614064a55e1a46",
+   "file:size": 67189706,
+   "pmtiles:layers": [
+    "regional-current-situation"
+   ]
+  },
+  "source": {
+   "href": "https://shapefiles.fews.net/ALL_HFIC.zip",
+   "type": "application/zip",
+   "title": "ALL_HFIC.zip, FEWS NET's archive of regional current-situation shapefiles (original source)",
+   "description": "The zip these rows were converted from: shapefiles, map images, ArcGIS layer files and Readme.pdf.",
+   "roles": [
+    "source"
+   ],
+   "file:size": 666003372,
+   "file:checksum": "1220591a94caa0a816301596a36550befb24feeb315edfa6a0ba48527a9a64fbe33c"
+  },
+  "style-first-period-fnfis": {
+   "href": "./styles/first-period-fnfis.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "July 2009, FNFIS scale",
+   "description": "The first regional current-situation map, July 2009, on the FEWS NET Food Insecurity Severity Scale (FNFIS) used before March 2011. Classes: No Acute Food Insecurity, Moderately Food Insecure, Highly Food Insecure, Extremely Food Insecure.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 1612,
+   "file:checksum": "122058645abecb024c03769fd9b9012db04ff5a2a302686d824475d73501c8147121"
+  },
+  "style-last-period-ipc": {
+   "href": "./styles/last-period-ipc.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "October 2022, IPC scale",
+   "description": "The last regional current-situation map in the archive, October 2022, on the IPC scale. Classes: Minimal, Stressed, Crisis, Emergency.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1502,
+   "file:checksum": "12207ed9450bbe79b334ab2c726eeb84fbcd93c3b39a463baff08ff35c4952cc6c78"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "July 2009 regional map (FNFIS) over a light basemap",
+   "description": "Render of the default style over a light basemap at the collection's extent.",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 235623,
+   "file:checksum": "12208ecf15dc41ad76733afc5ae5a95e3dcc18c387a42f81245ee675408ed3c20c7b"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "FEWS NET acute food insecurity classifications"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "FEWS NET acute food insecurity classifications"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/regional-current-situation/collection.json",
+   "type": "application/json",
+   "title": "FEWS NET regional current-situation maps, July 2009 to October 2022"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://fews.net/data/acute-food-insecurity",
+   "type": "text/html",
+   "title": "FEWS NET acute food insecurity classification data (original source)"
+  },
+  {
+   "rel": "license",
+   "href": "https://fews.net/data-attribution",
+   "type": "text/html",
+   "title": "FEWS NET data attribution: terms of use and attribution policy"
+  },
+  {
+   "rel": "license",
+   "href": "https://help.fews.net/fde/v3/data-usage-policies-and-permissions",
+   "type": "text/html",
+   "title": "FEWS NET data usage policies ('Public: The source data may be made available for analysis by anyone')"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./regional-current-situation.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Regional maps, PMTiles (layer: regional-current-situation)",
+   "pmtiles:layers": [
+    "regional-current-situation"
+   ]
+  },
+  {
+   "rel": "related",
+   "href": "../acute-food-insecurity/collection.json",
+   "type": "application/json",
+   "title": "Unit-level classifications, 2011 to present"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/fews-net-ipc/regional-current-situation/collection.json",
+   "type": "text/html",
+   "title": "FEWS NET regional current-situation maps, July 2009 to October 2022 in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/fews-net-ipc",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/fews-net-ipc/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/fews-net-ipc",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ],
+ "table:columns": [
+  {
+   "name": "region_code",
+   "type": "string",
+   "description": "Region prefix of the shapefile name (EA, WA, SA, CA, LAC, CAaC; Readme.pdf: 'XX refers to the region')."
+  },
+  {
+   "name": "region",
+   "type": "string",
+   "description": "Region folder of the archive the shapefile sits in."
+  },
+  {
+   "name": "period",
+   "type": "date",
+   "description": "First day of the month in the shapefile name (Readme.pdf: 'YYYY refers to the four-digit year', 'ZZ refers to the month')."
+  },
+  {
+   "name": "year",
+   "type": "int32",
+   "description": "Year of `period`."
+  },
+  {
+   "name": "scale",
+   "type": "string",
+   "description": "`FNFIS` for periods before March 2011, `IPC` from March 2011 (Readme.pdf: 'Data from before March 2011 uses FEWS NET Food Insecurity Severity Scale (FNFIS), a scale similar to the IPC, but with differing classification criteria'). Added by this mirror."
+  },
+  {
+   "name": "cs",
+   "type": "int32",
+   "description": "The `CS` column: 'the phase classification for the month' (Readme.pdf). 1 to 5; other values are kept and listed in the README."
+  },
+  {
+   "name": "phase",
+   "type": "int32",
+   "description": "`cs` when it is 1 to 5, else null. Added by this mirror."
+  },
+  {
+   "name": "phase_name",
+   "type": "string",
+   "description": "Name of `phase` on the scale of the row: the IPC area-level names (Minimal, Stressed, Crisis, Emergency, Famine) for `IPC`, the FNFIS names of FEWSNET_Legend.lyr (No Acute Food Insecurity, Moderately, Highly, Extremely Food Insecure, Famine) for `FNFIS`. Added by this mirror."
+  },
+  {
+   "name": "ha0",
+   "type": "int32",
+   "description": "The `HA0` column: 'If HA0 = 1, then the phase classification would likely be at least one phase worse without current or programmed humanitarian assistance' (Readme.pdf). Null where the shapefile has no HA0 (before March 2011 and some later files)."
+  },
+  {
+   "name": "idp",
+   "type": "boolean",
+   "description": "True for the `_CS_IDP` shapefiles: points for camps of internally displaced people."
+  },
+  {
+   "name": "source_file",
+   "type": "string",
+   "description": "Path of the shapefile inside ALL_HFIC.zip."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Polygon of the class in the regional shapefile (a point for the IDP files), WKB, OGC:CRS84. Coordinates are the shapefile's own; files without a .prj are in degrees."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Bounding box of the geometry (GeoParquet 1.1 covering)."
+  }
+ ],
+ "table:row_count": 6106
+}

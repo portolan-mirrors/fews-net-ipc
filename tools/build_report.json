@@ -1,0 +1,2060 @@
+{
+ "acute-food-insecurity": {
+  "bbox": [
+   -92.241493,
+   -30.668964,
+   88.201759,
+   52.375373
+  ],
+  "columns": [
+   [
+    "id",
+    "BIGINT"
+   ],
+   [
+    "country_code",
+    "VARCHAR"
+   ],
+   [
+    "country",
+    "VARCHAR"
+   ],
+   [
+    "fewsnet_region",
+    "VARCHAR"
+   ],
+   [
+    "geographic_group",
+    "VARCHAR"
+   ],
+   [
+    "year",
+    "INTEGER"
+   ],
+   [
+    "scenario",
+    "VARCHAR"
+   ],
+   [
+    "scenario_name",
+    "VARCHAR"
+   ],
+   [
+    "scenario_group",
+    "VARCHAR"
+   ],
+   [
+    "projection_start",
+    "DATE"
+   ],
+   [
+    "projection_end",
+    "DATE"
+   ],
+   [
+    "reporting_date",
+    "DATE"
+   ],
+   [
+    "phase",
+    "INTEGER"
+   ],
+   [
+    "phase_name",
+    "VARCHAR"
+   ],
+   [
+    "value",
+    "DOUBLE"
+   ],
+   [
+    "description",
+    "VARCHAR"
+   ],
+   [
+    "is_allowing_for_assistance",
+    "BOOLEAN"
+   ],
+   [
+    "classification_scale",
+    "VARCHAR"
+   ],
+   [
+    "status",
+    "VARCHAR"
+   ],
+   [
+    "unit_type",
+    "VARCHAR"
+   ],
+   [
+    "geographic_unit",
+    "BIGINT"
+   ],
+   [
+    "fnid",
+    "VARCHAR"
+   ],
+   [
+    "geographic_unit_name",
+    "VARCHAR"
+   ],
+   [
+    "geographic_unit_full_name",
+    "VARCHAR"
+   ],
+   [
+    "unit_layer_name",
+    "VARCHAR"
+   ],
+   [
+    "unit_set_version",
+    "VARCHAR"
+   ],
+   [
+    "unit_start_date",
+    "DATE"
+   ],
+   [
+    "unit_end_date",
+    "DATE"
+   ],
+   [
+    "source_organization",
+    "VARCHAR"
+   ],
+   [
+    "source_document",
+    "VARCHAR"
+   ],
+   [
+    "document_type",
+    "VARCHAR"
+   ],
+   [
+    "data_usage_policy",
+    "VARCHAR"
+   ],
+   [
+    "preference_rating",
+    "BIGINT"
+   ],
+   [
+    "dataseries",
+    "BIGINT"
+   ],
+   [
+    "dataseries_name",
+    "VARCHAR"
+   ],
+   [
+    "datacollection",
+    "BIGINT"
+   ],
+   [
+    "datacollectionperiod",
+    "BIGINT"
+   ],
+   [
+    "datasourcedocument",
+    "BIGINT"
+   ],
+   [
+    "datasourceorganization",
+    "BIGINT"
+   ],
+   [
+    "collection_schedule",
+    "VARCHAR"
+   ],
+   [
+    "collection_status",
+    "VARCHAR"
+   ],
+   [
+    "collection_status_changed",
+    "TIMESTAMP"
+   ],
+   [
+    "created",
+    "TIMESTAMP"
+   ],
+   [
+    "modified",
+    "TIMESTAMP"
+   ],
+   [
+    "status_changed",
+    "TIMESTAMP"
+   ],
+   [
+    "specialization_type",
+    "VARCHAR"
+   ],
+   [
+    "dataseries_specialization_type",
+    "VARCHAR"
+   ],
+   [
+    "pct_phase3",
+    "DOUBLE"
+   ],
+   [
+    "pct_phase4",
+    "DOUBLE"
+   ],
+   [
+    "pct_phase5",
+    "DOUBLE"
+   ],
+   [
+    "geometry",
+    "GEOMETRY"
+   ]
+  ],
+  "countries": 45,
+  "first_period": "2011-01-01",
+  "invalid_unit_geometries": 193,
+  "last_end": "2027-05-31",
+  "latest": {
+   "file:checksum": "12205a3fac54ffe27c783db7538abaa1241f71ff6c8907bdf3365bbce7d6d40fd9f8",
+   "file:size": 43506749,
+   "maxzoom": 10,
+   "phase_names": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "profiles": {
+    "phase_name": [
+     [
+      "Stressed",
+      8148
+     ],
+     [
+      "Minimal",
+      6244
+     ],
+     [
+      "Crisis",
+      5753
+     ],
+     [
+      "Emergency",
+      924
+     ]
+    ],
+    "reporting_date": [
+     [
+      "2026-11-01",
+      12890
+     ],
+     [
+      "2026-10-01",
+      6465
+     ],
+     [
+      "2026-09-01",
+      938
+     ],
+     [
+      "2026-06-01",
+      469
+     ],
+     [
+      "2025-12-01",
+      130
+     ],
+     [
+      "2026-05-01",
+      118
+     ],
+     [
+      "2026-02-01",
+      59
+     ]
+    ],
+    "scenario": [
+     [
+      "ML1",
+      7038
+     ],
+     [
+      "ML2",
+      7038
+     ],
+     [
+      "CS",
+      6993
+     ]
+    ]
+   },
+   "row_hash": "194725788101243134866386:21069",
+   "rows": 21069,
+   "scenarios": {
+    "CS": {
+     "countries": 38,
+     "phases": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "rows": 6993
+    },
+    "ML1": {
+     "countries": 39,
+     "phases": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "rows": 7038
+    },
+    "ML2": {
+     "countries": 39,
+     "phases": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "rows": 7038
+    }
+   },
+   "tile_columns": [
+    "country_code",
+    "country",
+    "scenario",
+    "scenario_group",
+    "projection_start",
+    "projection_end",
+    "reporting_date",
+    "phase",
+    "phase_name",
+    "description",
+    "is_allowing_for_assistance",
+    "classification_scale",
+    "unit_type",
+    "fnid",
+    "geographic_unit_full_name"
+   ]
+  },
+  "newest_current_situation": "2026-10-01",
+  "newest_report": "2026-11-01",
+  "partitions": {
+   "2011": {
+    "bbox": [
+     -92.241493,
+     -26.8664,
+     74.879431,
+     38.483426
+    ],
+    "countries": 20,
+    "end": "2011-12-31",
+    "file:checksum": "1220366b6c58db8a2f1f75cc3bf7868977d59b7eed3ec45468dbbbe618f69c808634",
+    "file:size": 30474015,
+    "first_period": "2011-01-01",
+    "last_period": "2011-10-01",
+    "row_hash": "342480224952376396566868:37119",
+    "rows": 37119
+   },
+   "2012": {
+    "bbox": [
+     -92.241493,
+     -26.8664,
+     74.879431,
+     38.483426
+    ],
+    "countries": 20,
+    "end": "2012-12-31",
+    "file:checksum": "12201d6d285e59270b1516e297dab89af356d8a7471569a19107916e110be3434f76",
+    "file:size": 29746276,
+    "first_period": "2012-01-01",
+    "last_period": "2012-10-01",
+    "row_hash": "435829017615057884595339:47324",
+    "rows": 47324
+   },
+   "2013": {
+    "bbox": [
+     -92.241493,
+     -26.8664,
+     74.879431,
+     38.483426
+    ],
+    "countries": 20,
+    "end": "2013-12-31",
+    "file:checksum": "12208b43f455b1b07a0bebeab59bcd387a7ad2ad0d05b63341c5d7b737e1631f03f1",
+    "file:size": 34817865,
+    "first_period": "2013-01-01",
+    "last_period": "2013-10-01",
+    "row_hash": "446314660157178586447865:48340",
+    "rows": 48340
+   },
+   "2014": {
+    "bbox": [
+     -92.241493,
+     -26.8664,
+     74.879431,
+     38.483426
+    ],
+    "countries": 21,
+    "end": "2014-12-31",
+    "file:checksum": "1220fa28fe189ebbe7ad4195a83dc997357e19012f92fc96d7c7da97f1f24e591509",
+    "file:size": 35561340,
+    "first_period": "2014-01-01",
+    "last_period": "2014-10-01",
+    "row_hash": "446347247847998334979470:48324",
+    "rows": 48324
+   },
+   "2015": {
+    "bbox": [
+     -92.241493,
+     -26.8664,
+     74.879431,
+     38.483426
+    ],
+    "countries": 23,
+    "end": "2015-12-31",
+    "file:checksum": "1220890441b5639c00f60ffbc42c3eb780c9ce26b235a1d1ec0d78eeb5cc2c8a11e6",
+    "file:size": 30996458,
+    "first_period": "2015-01-01",
+    "last_period": "2015-10-01",
+    "row_hash": "431779862023014353302178:46968",
+    "rows": 46968
+   },
+   "2016": {
+    "bbox": [
+     -92.241493,
+     -26.8664,
+     74.879431,
+     38.483426
+    ],
+    "countries": 21,
+    "end": "2017-01-31",
+    "file:checksum": "1220bd8b436dc291398fe2e149848f84e59f3ae1bcb11f5eb1063ca5ac43d9e6ad89",
+    "file:size": 47816099,
+    "first_period": "2016-01-01",
+    "last_period": "2016-10-01",
+    "row_hash": "343586443869775834235753:37225",
+    "rows": 37225
+   },
+   "2017": {
+    "bbox": [
+     -92.241493,
+     -26.868685,
+     74.879431,
+     38.483426
+    ],
+    "countries": 21,
+    "end": "2018-01-31",
+    "file:checksum": "1220c0e6669628234a865b39569105ec3e3aa6db6cb86f26c7f25c303d35e3653acd",
+    "file:size": 50353885,
+    "first_period": "2017-02-01",
+    "last_period": "2017-10-01",
+    "row_hash": "349825841721425612517675:37985",
+    "rows": 37985
+   },
+   "2018": {
+    "bbox": [
+     -92.241493,
+     -26.868685,
+     74.879431,
+     38.483426
+    ],
+    "countries": 22,
+    "end": "2019-01-31",
+    "file:checksum": "1220f30805a71764f87f0f6baedb7bbd836549eca5d7bf52917b423d18d65aeb8675",
+    "file:size": 52656576,
+    "first_period": "2018-02-01",
+    "last_period": "2018-12-01",
+    "row_hash": "352987622963415064984757:38152",
+    "rows": 38152
+   },
+   "2019": {
+    "bbox": [
+     -92.241493,
+     -26.868685,
+     74.879431,
+     38.483426
+    ],
+    "countries": 19,
+    "end": "2020-01-31",
+    "file:checksum": "1220ba94cc8a8b44be8cdfa6fb943e0fc7f0b3c79b518eee21ac3c899561bc1d448d",
+    "file:size": 67083849,
+    "first_period": "2019-02-01",
+    "last_period": "2019-12-01",
+    "row_hash": "709204269582982596592275:76924",
+    "rows": 76924
+   },
+   "2020": {
+    "bbox": [
+     -92.241493,
+     -30.668964,
+     74.879431,
+     38.483426
+    ],
+    "countries": 29,
+    "end": "2021-01-31",
+    "file:checksum": "12205d9e6d5ddab7b86038356b306a125fb765555e2e67512c920888a4203a7f2e1c",
+    "file:size": 62567323,
+    "first_period": "2020-01-01",
+    "last_period": "2020-12-01",
+    "row_hash": "1245203860825740550979139:135069",
+    "rows": 135069
+   },
+   "2021": {
+    "bbox": [
+     -92.241493,
+     -30.668964,
+     74.879431,
+     38.483426
+    ],
+    "countries": 29,
+    "end": "2022-01-31",
+    "file:checksum": "12207c1d6966b284e9d1eb725a95e3d67f9f11dfc9f8168650bab8043c58b4505541",
+    "file:size": 88493966,
+    "first_period": "2021-01-01",
+    "last_period": "2021-12-01",
+    "row_hash": "1327614836293704017797859:143602",
+    "rows": 143602
+   },
+   "2022": {
+    "bbox": [
+     -92.241493,
+     -30.668964,
+     74.879431,
+     38.483426
+    ],
+    "countries": 30,
+    "end": "2023-01-31",
+    "file:checksum": "122092b88f8883d7ffa2f231d80e9faf28c564b39df0940a7815d1c3327dce19c6ce",
+    "file:size": 66451590,
+    "first_period": "2022-01-01",
+    "last_period": "2022-12-01",
+    "row_hash": "1290045043689427201392875:140345",
+    "rows": 140345
+   },
+   "2023": {
+    "bbox": [
+     -92.241493,
+     -30.668964,
+     74.879431,
+     38.483426
+    ],
+    "countries": 31,
+    "end": "2024-01-31",
+    "file:checksum": "122028420a13e1ca9bf65cef4da5c7afa82228fee33eeaf1534fc9257754c2150e9c",
+    "file:size": 69575529,
+    "first_period": "2023-01-01",
+    "last_period": "2023-12-01",
+    "row_hash": "1431745775812571704600212:155151",
+    "rows": 155151
+   },
+   "2024": {
+    "bbox": [
+     -92.241493,
+     -30.668964,
+     74.879431,
+     38.483426
+    ],
+    "countries": 33,
+    "end": "2025-01-31",
+    "file:checksum": "12206017cf1c1e555cd89c9d65d009d514baf15eb923aa79abe9f154ba7dcfc38e71",
+    "file:size": 60131693,
+    "first_period": "2024-01-01",
+    "last_period": "2024-12-01",
+    "row_hash": "1409276176662284371640554:153109",
+    "rows": 153109
+   },
+   "2025": {
+    "bbox": [
+     -92.241493,
+     -30.668964,
+     74.879431,
+     38.483426
+    ],
+    "countries": 32,
+    "end": "2026-01-31",
+    "file:checksum": "122078962dc5172e14acf9962eb9eb7a595205a60f3221f48550236dbc22c374ac4d",
+    "file:size": 58713591,
+    "first_period": "2025-01-01",
+    "last_period": "2025-12-01",
+    "row_hash": "366170682634109208791243:39697",
+    "rows": 39697
+   },
+   "2026": {
+    "bbox": [
+     -92.241493,
+     -30.668964,
+     88.201759,
+     52.375373
+    ],
+    "countries": 39,
+    "end": "2027-01-31",
+    "file:checksum": "12200179e699fc4624202aa2e5565b15243850f8be58311f9244845623bfd1ce8077",
+    "file:size": 100260898,
+    "first_period": "2026-01-01",
+    "last_period": "2026-12-01",
+    "row_hash": "1497007563330740536045953:162582",
+    "rows": 162582
+   },
+   "2027": {
+    "bbox": [
+     -92.241493,
+     -30.668964,
+     88.201759,
+     52.375373
+    ],
+    "countries": 39,
+    "end": "2027-05-31",
+    "file:checksum": "122071f6401e014266c900605a7e49516d8865c6848dbcf690073e2de3a3c4c1bd9f",
+    "file:size": 94448769,
+    "first_period": "2027-01-01",
+    "last_period": "2027-05-01",
+    "row_hash": "123263338675557905720946:13277",
+    "rows": 13277
+   }
+  },
+  "profiles": {
+   "classification_scale": [
+    [
+     "IPC 3.1",
+     588060
+    ],
+    [
+     "IPC 3.0",
+     423912
+    ],
+    [
+     "IPC 2.0",
+     346006
+    ],
+    [
+     "IPC 3.1-aligned",
+     1694
+    ],
+    [
+     "IPC Highest Household",
+     1521
+    ]
+   ],
+   "data_usage_policy": [
+    [
+     "Public",
+     1361193
+    ]
+   ],
+   "description": [
+    [
+     "Minimal",
+     565892
+    ],
+    [
+     "Stressed",
+     444118
+    ],
+    [
+     "Crisis",
+     280244
+    ],
+    [
+     "Emergency",
+     42615
+    ],
+    [
+     "",
+     27592
+    ],
+    [
+     "Famine",
+     492
+    ],
+    [
+     "Emergency (outcomes may be worse)",
+     133
+    ],
+    [
+     "Emergency & risk of Famine",
+     54
+    ],
+    [
+     "Famine with reasonable evidence",
+     31
+    ],
+    [
+     "Famine Likely",
+     9
+    ],
+    [
+     "Famine possible",
+     9
+    ],
+    [
+     "Emergency & Risk of Famine",
+     2
+    ],
+    [
+     "Emergency & risk of famine",
+     2
+    ]
+   ],
+   "is_allowing_for_assistance": [
+    [
+     false,
+     1296548
+    ],
+    [
+     true,
+     58765
+    ],
+    [
+     null,
+     5880
+    ]
+   ],
+   "phase_name": [
+    [
+     "Minimal",
+     565892
+    ],
+    [
+     "Stressed",
+     444118
+    ],
+    [
+     "Crisis",
+     280244
+    ],
+    [
+     "Emergency",
+     42806
+    ],
+    [
+     null,
+     27592
+    ],
+    [
+     "Famine",
+     541
+    ]
+   ],
+   "preference_rating": [
+    [
+     85,
+     560599
+    ],
+    [
+     80,
+     560496
+    ],
+    [
+     90,
+     239265
+    ],
+    [
+     10,
+     833
+    ]
+   ],
+   "scenario": [
+    [
+     "ML1",
+     560599
+    ],
+    [
+     "ML2",
+     560496
+    ],
+    [
+     "CS",
+     239265
+    ],
+    [
+     "ML",
+     833
+    ]
+   ],
+   "source_organization": [
+    [
+     "FEWS NET",
+     569696
+    ],
+    [
+     "FEWS NET, Afghanistan",
+     110975
+    ],
+    [
+     "FEWS NET, Guatemala",
+     89994
+    ],
+    [
+     "FEWS NET, Uganda",
+     89501
+    ],
+    [
+     "FEWS NET, Sudan",
+     69315
+    ],
+    [
+     "FEWS NET, Somalia",
+     60129
+    ],
+    [
+     "FEWS NET, Nigeria",
+     58843
+    ],
+    [
+     "FEWS NET, Democratic Republic of the Congo",
+     58582
+    ],
+    [
+     "FEWS NET, Mozambique",
+     56439
+    ],
+    [
+     "FEWS NET, Niger",
+     40496
+    ],
+    [
+     "FEWS NET, Haiti",
+     39402
+    ],
+    [
+     "FEWS NET, Madagascar",
+     33601
+    ],
+    [
+     "FEWS NET, Mali",
+     28363
+    ],
+    [
+     "FEWS NET, Cameroon",
+     15456
+    ],
+    [
+     "FEWS NET, Burkina Faso",
+     13822
+    ],
+    [
+     "FEWS NET, Burundi",
+     7533
+    ],
+    [
+     "FEWS NET, Zambia",
+     2674
+    ],
+    [
+     "FEWS NET, Central African Republic",
+     2490
+    ],
+    [
+     "FEWS NET, Pakistan",
+     2240
+    ],
+    [
+     "FEWS NET, Ukraine",
+     1946
+    ],
+    [
+     "FEWS NET, Honduras",
+     1252
+    ],
+    [
+     "FEWS NET, Nepal",
+     1078
+    ],
+    [
+     "FEWS NET, Togo",
+     952
+    ],
+    [
+     "FEWS NET, Rwanda",
+     710
+    ],
+    [
+     "FEWS NET, C\u00f4te d\u2019Ivoire",
+     672
+    ],
+    [
+     "FEWS NET, El Salvador",
+     633
+    ],
+    [
+     "FEWS NET, Benin",
+     610
+    ],
+    [
+     "FEWS NET, Venezuela",
+     575
+    ],
+    [
+     "FEWS NET, Liberia",
+     561
+    ],
+    [
+     "FEWS NET, Colombia",
+     462
+    ],
+    [
+     "FEWS NET, Lesotho",
+     448
+    ],
+    [
+     "FEWS NET, Sri Lanka",
+     350
+    ],
+    [
+     "FEWS NET, Angola",
+     328
+    ],
+    [
+     "FEWS NET, Syria",
+     322
+    ],
+    [
+     "FEWS NET, Sierra Leone",
+     321
+    ],
+    [
+     "FEWS NET, Lebanon",
+     282
+    ],
+    [
+     "FEWS NET, Nicaragua",
+     102
+    ],
+    [
+     "FEWS NET, Venezuela, Bolivarian Republic of",
+     38
+    ]
+   ],
+   "status": [
+    [
+     "Collected",
+     1333616
+    ],
+    [
+     "Not Projected",
+     26743
+    ],
+    [
+     "Not Available",
+     792
+    ],
+    [
+     "Missing Historic Data",
+     42
+    ]
+   ],
+   "unit_type": [
+    [
+     "fsc_admin_lhz",
+     966590
+    ],
+    [
+     "fsc_admin",
+     381566
+    ],
+    [
+     "idp_camp",
+     9090
+    ],
+    [
+     "admin0",
+     1521
+    ],
+    [
+     "fsc_rm_admin",
+     848
+    ],
+    [
+     "fsc_lhz",
+     789
+    ],
+    [
+     "national_park",
+     719
+    ],
+    [
+     "fsc_urban",
+     70
+    ]
+   ],
+   "value": [
+    [
+     1.0,
+     565892
+    ],
+    [
+     2.0,
+     444118
+    ],
+    [
+     3.0,
+     280244
+    ],
+    [
+     4.0,
+     42806
+    ],
+    [
+     null,
+     27577
+    ],
+    [
+     5.0,
+     541
+    ],
+    [
+     0.0,
+     15
+    ]
+   ]
+  },
+  "rows": 1361193,
+  "rows_without_geometry": 1700,
+  "units": 21099,
+  "units_without_geometry": [
+   258569,
+   258570,
+   258571,
+   258572,
+   258573,
+   258574,
+   258575,
+   258576,
+   258577,
+   258578,
+   258579,
+   258580,
+   258581,
+   258582,
+   258583,
+   258584,
+   258585,
+   258586,
+   258587,
+   258588,
+   258589,
+   258590,
+   258591,
+   258592,
+   258593,
+   258594,
+   258595,
+   258596,
+   258597,
+   258598,
+   258599,
+   258600,
+   258601,
+   258602,
+   258603,
+   258604,
+   258605,
+   258606,
+   258607,
+   258608,
+   258609,
+   258610,
+   258611,
+   258612,
+   258613,
+   258614,
+   258615,
+   258616,
+   258617,
+   258618,
+   258619,
+   258620,
+   258621,
+   258622,
+   258623,
+   258624,
+   258625,
+   258626,
+   258627,
+   258628,
+   258629,
+   258630,
+   258631,
+   258632,
+   258633,
+   258634,
+   258635,
+   258636
+  ],
+  "years": [
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026,
+   2027
+  ]
+ },
+ "regional-current-situation": {
+  "archive": {
+   "content_length": 666003372,
+   "etag": "\"5e356ecc5bdb59f64e67e4e74f8c8c34-39\"",
+   "fetched_at": "2026-12-25T04:11:34+00:00",
+   "last_modified": "Fri, 30 Jun 2023 11:49:03 GMT",
+   "sha256": "591a94caa0a816301596a36550befb24feeb315edfa6a0ba48527a9a64fbe33c",
+   "size": 666003372,
+   "url": "https://shapefiles.fews.net/ALL_HFIC.zip"
+  },
+  "bbox": [
+   -92.241493,
+   -26.868685,
+   74.879431,
+   38.483426
+  ],
+  "columns": [
+   [
+    "region_code",
+    "VARCHAR"
+   ],
+   [
+    "region",
+    "VARCHAR"
+   ],
+   [
+    "period",
+    "DATE"
+   ],
+   [
+    "year",
+    "INTEGER"
+   ],
+   [
+    "scale",
+    "VARCHAR"
+   ],
+   [
+    "cs",
+    "INTEGER"
+   ],
+   [
+    "phase",
+    "INTEGER"
+   ],
+   [
+    "phase_name",
+    "VARCHAR"
+   ],
+   [
+    "ha0",
+    "INTEGER"
+   ],
+   [
+    "idp",
+    "BOOLEAN"
+   ],
+   [
+    "source_file",
+    "VARCHAR"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('OGC:CRS84')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "maxzoom": 10,
+  "parquet": {
+   "file:checksum": "12203345b0cb5f031cba0d8106231b6fe96f460d9b6e52e058fd01ccf13b94d5ea93",
+   "file:size": 447271174
+  },
+  "period_phase_names": {
+   "2009-07-01": [
+    "Extremely Food Insecure",
+    "Highly Food Insecure",
+    "Moderately Food Insecure",
+    "No Acute Food Insecurity"
+   ],
+   "2009-10-01": [
+    "Extremely Food Insecure",
+    "Highly Food Insecure",
+    "Moderately Food Insecure",
+    "No Acute Food Insecurity"
+   ],
+   "2010-01-01": [
+    "Extremely Food Insecure",
+    "Highly Food Insecure",
+    "Moderately Food Insecure",
+    "No Acute Food Insecurity"
+   ],
+   "2010-04-01": [
+    "Extremely Food Insecure",
+    "Highly Food Insecure",
+    "Moderately Food Insecure",
+    "No Acute Food Insecurity"
+   ],
+   "2010-07-01": [
+    "Extremely Food Insecure",
+    "Highly Food Insecure",
+    "Moderately Food Insecure",
+    "No Acute Food Insecurity"
+   ],
+   "2010-10-01": [
+    "Extremely Food Insecure",
+    "Highly Food Insecure",
+    "Moderately Food Insecure",
+    "No Acute Food Insecurity"
+   ],
+   "2011-01-01": [
+    "Extremely Food Insecure",
+    "Highly Food Insecure",
+    "Moderately Food Insecure",
+    "No Acute Food Insecurity"
+   ],
+   "2011-04-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2011-07-01": [
+    "Crisis",
+    "Emergency",
+    "Famine",
+    "Minimal",
+    "Stressed"
+   ],
+   "2011-10-01": [
+    "Crisis",
+    "Emergency",
+    "Famine",
+    "Minimal",
+    "Stressed"
+   ],
+   "2012-01-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2012-04-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2012-07-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2012-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2013-01-01": [
+    "Crisis",
+    "Minimal",
+    "Stressed"
+   ],
+   "2013-04-01": [
+    "Crisis",
+    "Minimal",
+    "Stressed"
+   ],
+   "2013-07-01": [
+    "Crisis",
+    "Minimal",
+    "Stressed"
+   ],
+   "2013-10-01": [
+    "Crisis",
+    "Minimal",
+    "Stressed"
+   ],
+   "2014-01-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2014-04-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2014-07-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2014-10-01": [
+    "Crisis",
+    "Minimal",
+    "Stressed"
+   ],
+   "2015-01-01": [
+    "Crisis",
+    "Minimal",
+    "Stressed"
+   ],
+   "2015-04-01": [
+    "Crisis",
+    "Minimal",
+    "Stressed"
+   ],
+   "2015-07-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2015-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2016-02-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2016-06-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2016-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2017-02-01": [
+    "Crisis",
+    "Emergency",
+    "Famine",
+    "Minimal",
+    "Stressed"
+   ],
+   "2017-06-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2017-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2018-02-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2018-06-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2018-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2018-12-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2019-02-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2019-06-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2019-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2020-02-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2020-06-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2020-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2021-02-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2021-06-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2021-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2022-02-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2022-06-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ],
+   "2022-10-01": [
+    "Crisis",
+    "Emergency",
+    "Minimal",
+    "Stressed"
+   ]
+  },
+  "periods": [
+   "2009-07-01",
+   "2009-10-01",
+   "2010-01-01",
+   "2010-04-01",
+   "2010-07-01",
+   "2010-10-01",
+   "2011-01-01",
+   "2011-04-01",
+   "2011-07-01",
+   "2011-10-01",
+   "2012-01-01",
+   "2012-04-01",
+   "2012-07-01",
+   "2012-10-01",
+   "2013-01-01",
+   "2013-04-01",
+   "2013-07-01",
+   "2013-10-01",
+   "2014-01-01",
+   "2014-04-01",
+   "2014-07-01",
+   "2014-10-01",
+   "2015-01-01",
+   "2015-04-01",
+   "2015-07-01",
+   "2015-10-01",
+   "2016-02-01",
+   "2016-06-01",
+   "2016-10-01",
+   "2017-02-01",
+   "2017-06-01",
+   "2017-10-01",
+   "2018-02-01",
+   "2018-06-01",
+   "2018-10-01",
+   "2018-12-01",
+   "2019-02-01",
+   "2019-06-01",
+   "2019-10-01",
+   "2020-02-01",
+   "2020-06-01",
+   "2020-10-01",
+   "2021-02-01",
+   "2021-06-01",
+   "2021-10-01",
+   "2022-02-01",
+   "2022-06-01",
+   "2022-10-01"
+  ],
+  "pmtiles": {
+   "file:checksum": "12204da998f871958ddc187719ddfb15a72ede44b42057ad6f28a3614064a55e1a46",
+   "file:size": 67189706
+  },
+  "profiles": {
+   "cs": [
+    [
+     1,
+     2329
+    ],
+    [
+     2,
+     2166
+    ],
+    [
+     3,
+     1071
+    ],
+    [
+     99,
+     250
+    ],
+    [
+     4,
+     195
+    ],
+    [
+     88,
+     91
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "ha0": [
+    [
+     0,
+     5479
+    ],
+    [
+     1,
+     395
+    ],
+    [
+     null,
+     191
+    ],
+    [
+     99,
+     34
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     88,
+     1
+    ]
+   ],
+   "idp": [
+    [
+     false,
+     6100
+    ],
+    [
+     true,
+     6
+    ]
+   ],
+   "phase": [
+    [
+     1,
+     2329
+    ],
+    [
+     2,
+     2166
+    ],
+    [
+     3,
+     1071
+    ],
+    [
+     null,
+     342
+    ],
+    [
+     4,
+     195
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "phase_name": [
+    [
+     "Minimal",
+     2294
+    ],
+    [
+     "Stressed",
+     2132
+    ],
+    [
+     "Crisis",
+     1047
+    ],
+    [
+     null,
+     342
+    ],
+    [
+     "Emergency",
+     187
+    ],
+    [
+     "No Acute Food Insecurity",
+     35
+    ],
+    [
+     "Moderately Food Insecure",
+     34
+    ],
+    [
+     "Highly Food Insecure",
+     24
+    ],
+    [
+     "Extremely Food Insecure",
+     8
+    ],
+    [
+     "Famine",
+     3
+    ]
+   ],
+   "region": [
+    [
+     "East Africa",
+     2990
+    ],
+    [
+     "Southern Africa",
+     1275
+    ],
+    [
+     "West Africa",
+     1067
+    ],
+    [
+     "Central America and the Caribbean",
+     679
+    ],
+    [
+     "Central Asia",
+     95
+    ]
+   ],
+   "scale": [
+    [
+     "IPC",
+     5987
+    ],
+    [
+     "FNFIS",
+     119
+    ]
+   ]
+  },
+  "regions_by_period": {
+   "2009-07-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2009-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2010-01-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2010-04-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2010-07-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2010-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2011-01-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2011-04-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2011-07-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2011-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2012-01-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2012-04-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2012-07-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2012-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2013-01-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2013-04-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2013-07-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2013-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2014-01-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2014-04-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2014-07-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2014-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2015-01-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2015-04-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2015-07-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2015-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2016-02-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2016-06-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2016-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2017-02-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2017-06-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2017-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2018-02-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2018-06-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2018-10-01": [
+    "CA",
+    "EA",
+    "SA",
+    "WA"
+   ],
+   "2018-12-01": [
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2019-02-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2019-06-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2019-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2020-02-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2020-06-01": [
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2020-10-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2021-02-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2021-06-01": [
+    "CA",
+    "EA",
+    "LAC",
+    "SA",
+    "WA"
+   ],
+   "2021-10-01": [
+    "CAaC",
+    "EA",
+    "SA",
+    "WA"
+   ],
+   "2022-02-01": [
+    "CAaC",
+    "EA",
+    "SA",
+    "WA"
+   ],
+   "2022-06-01": [
+    "CAaC",
+    "EA",
+    "SA",
+    "WA"
+   ],
+   "2022-10-01": [
+    "CAaC",
+    "EA",
+    "SA",
+    "WA"
+   ]
+  },
+  "row_hash": "56125296835355546748056:6106",
+  "rows": 6106,
+  "shapefiles": 237,
+  "shapefiles_without_prj": [
+   "ALL_HFIC/ALL_HFIC/Central America and the Caribbean/CAaC_202202_CS.shp",
+   "ALL_HFIC/ALL_HFIC/Central America and the Caribbean/CAaC_202206_CS.shp",
+   "ALL_HFIC/ALL_HFIC/Central America and the Caribbean/CAaC_202210_CS.shp",
+   "ALL_HFIC/ALL_HFIC/East Africa/EA_202202_CS.shp",
+   "ALL_HFIC/ALL_HFIC/East Africa/EA_202202_CS_IDP.shp",
+   "ALL_HFIC/ALL_HFIC/East Africa/EA_202206_CS.shp",
+   "ALL_HFIC/ALL_HFIC/East Africa/EA_202206_CS_IDP.shp",
+   "ALL_HFIC/ALL_HFIC/East Africa/EA_202210_CS.shp",
+   "ALL_HFIC/ALL_HFIC/East Africa/EA_202210_CS_IDP.shp",
+   "ALL_HFIC/ALL_HFIC/Southern Africa/SA_202202_CS.shp",
+   "ALL_HFIC/ALL_HFIC/Southern Africa/SA_202206_CS.shp",
+   "ALL_HFIC/ALL_HFIC/Southern Africa/SA_202210_CS.shp",
+   "ALL_HFIC/ALL_HFIC/West Africa/WA_202202_CS.shp",
+   "ALL_HFIC/ALL_HFIC/West Africa/WA_202206_CS.shp",
+   "ALL_HFIC/ALL_HFIC/West Africa/WA_202206_CS_IDP.shp",
+   "ALL_HFIC/ALL_HFIC/West Africa/WA_202210_CS.shp"
+  ],
+  "tile_columns": [
+   "region",
+   "period",
+   "scale",
+   "cs",
+   "phase",
+   "phase_name",
+   "ha0",
+   "idp"
+  ]
+ }
+}

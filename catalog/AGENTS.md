@@ -1,37 +1,31 @@
-# AGENTS.md — Example Catalog
+# Agent guide: FEWS NET acute food insecurity classifications
 
-Guidance for AI agents and automated clients working with this catalog.
-
-**One rule survives every edit to this file.** Every claim here is either quoted
-from a source or measured from the data. If you cannot point at where a fact
-came from, it does not belong in this file. An agent acting on an invented join
-key or an invented column name produces a confident wrong answer, and nothing
-downstream catches it.
+The published root is <https://data.source.coop/portolan-mirrors/fews-net-ipc/catalog.json>. Every claim here is quoted from FEWS NET or measured with the query beside it. Row counts and extents live in each collection.json.
 
 ## What this catalog holds
 
-TODO(setup): the collections, and what each one covers. Name the public root
-URL so a client that arrived here by another route can orient itself.
+| Collection | Grain | Period | Read first |
+|---|---|---|---|
+| `acute-food-insecurity` | one classification of one FEWS NET unit, period and scenario | January 2011 on, refreshed monthly | [agent guide](acute-food-insecurity/AGENTS.md) |
+| `regional-current-situation` | one class polygon of one regional current-situation map | July 2009 to October 2022, frozen | [agent guide](regional-current-situation/AGENTS.md) |
+
+The phases are IPC-compatible, not IPC classifications. Read [Phase versus IPC classification](acute-food-insecurity/AGENTS.md#phase-versus-ipc-classification) before you compare them with IPC results.
 
 ## How to read it
 
-TODO(setup): one worked query per format you publish, each one run against the
-published files before it was written down.
+Both collections are GeoParquet 1.1 over HTTPS, OGC:CRS84, with a `bbox` covering column. `acute-food-insecurity` is one file per year (`<year>/<year>.parquet`) and an item index, `items.parquet`, that lists them; `regional-current-situation` is one file. Map tiles (PMTiles) cover the newest analysis per country and the regional maps.
+
+```sql
+INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SELECT id, "table:row_count" AS row_count
+FROM read_parquet('https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/items.parquet')
+ORDER BY id;
+```
 
 ## Join keys
 
-TODO(setup): the columns that join collections to each other, and their types.
-State which side is unique. If no two collections join, say that instead.
+The two collections share no key: the regional maps have no unit or country. Inside `acute-food-insecurity`, `geographic_unit` and `id` join back to the FEWS NET Data Warehouse API; see its agent guide.
 
-## Quirks that produce silently wrong answers
+## Licence
 
-TODO(setup): the traps. A projection that is not WGS84, so lengths come out in
-feet. A column whose name differs from the one the source documentation uses. A
-category field with inconsistent casing. A geometry column that GDAL names
-`geometry_bbox` where the query you copied says `bbox`. These are the entries
-that earn this file, so write them as you find them.
-
-## Structure
-
-Assets and structural links resolve relative to the object that carries them.
-Catalogs here carry no `self` link, so a client tracks its own location.
+FEWS NET's [terms](https://fews.net/data-attribution) require attribution "in the manner indicated in the metadata" (`attribution` in each collection.json), the same requirement in anything you pass on, and no implied endorsement by FEWS NET.
