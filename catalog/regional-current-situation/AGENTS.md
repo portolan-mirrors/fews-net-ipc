@@ -33,7 +33,7 @@ Use this collection for July 2009 to December 2010, which the FDW API behind the
 
 ## Recipes
 
-The classes of the first map, July 2009, with their area. The map's polygons hold about 800,000 vertices, so the query reads about 10 MB and takes some seconds; the progress bar is off so that only the result prints:
+The classes of the first map, July 2009, with their area. The polygons are detailed, so the query takes some seconds; the progress bar is off so that only the result prints:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
